@@ -22,7 +22,7 @@ const OPERATIONS_DATABASE = {
       location: "Cidade Imperial de Valíria / Vanaheim",
       focus: "Infiltração, resgate e combate contra forças dracônicas",
       participation: "A convocação aceita personagens de nível 1 a veteranos.",
-      deadline: "Inscrições até 15/10/2026 • Horário de Brasília",
+      deadline: "Inscrições encerradas em 15/10/2026 • Campanha em andamento",
       image: "assets/valiria_mission.jpg",
       summary: "Após os acontecimentos no Jardim de Avalon, a movimentação de Rhaenys Targaryen tornou-se uma força imperial. Valíria ergue-se como fortaleza, prisão e declaração de guerra. Há prisioneiros da Égide e rastros dos Fragmentos do Caos rumo às Ilhas de Sempre Inverno.",
       dossierFull: `Por ordem do Conselho de Mármore, a Égide abre inscrições para uma operação de risco elevado em território inimigo. Após os acontecimentos no Jardim de Avalon, ficou evidente que a movimentação conduzida por Rhaenys Targaryen deixou de ser isolada: Vanaheim se tornou o centro de uma nova força imperial, e Valíria ergue-se como fortaleza, prisão e declaração aberta de guerra.
@@ -45,7 +45,7 @@ Depois de resgatar os agentes raptados, tudo levará às Ilhas de Sempre Inverno
       location: "Cairo / Oásis Falso e profundezas do Duat",
       focus: "Proteção, investigação espiritual e interferência diplomática e mística",
       participation: "A convocação aceita todos os personagens, sem restrição de nível mínimo.",
-      deadline: "Inscrições até 15/10/2026 • Horário de Brasília",
+      deadline: "Inscrições encerradas em 15/10/2026 • Campanha em andamento",
       image: "assets/cairo_mission.jpg",
       summary: "Visões proféticas de Cleópatra no Cairo alertam que o filho adotivo da rainha e de Iskandar corre risco iminente de ser raptado ou reivindicado por Ísis. Ecos da tragédia do Submundo de Lin Faust e do Duat ameaçam se repetir.",
       dossierFull: `O Cairo encontra-se sob grave tensão profética. Visões recentes de Cleópatra, reconhecida por seu povo como profeta, indicam que uma ameaça silenciosa está se formando antes de se revelar por completo. O centro da missão é o filho adotivo da rainha e de Iskandar, que corre risco iminente de ser raptado ou reivindicado por Ísis.

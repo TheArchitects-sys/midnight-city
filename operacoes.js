@@ -329,7 +329,7 @@
       return `
         <div class="campaign-card" data-campaign-id="${camp.id}">
           <div class="campaign-card-img-wrap">
-            <img src="${camp.image}" alt="${camp.title}" class="campaign-card-img" loading="lazy" onerror="this.onerror=null;this.src='assets/valiria_mission.jpg';">
+            <img src="${camp.image}" alt="${camp.title}" class="campaign-card-img" loading="lazy" data-fallback="assets/valiria_mission.jpg">
             <div class="campaign-card-img-overlay"></div>
             <span class="campaign-badge ${badgeClass}">${camp.badge}</span>
           </div>
@@ -354,12 +354,12 @@
               <button class="btn-gold-secondary w-full sm:w-auto flex-1 btn-read-dossier" data-campaign="${camp.id}">
                 Ler dossiê
               </button>
-              <a href="${DB.discordInvite}" target="_blank" rel="noopener noreferrer" class="btn-gold-primary w-full sm:w-auto flex-1 text-center" title="Acesse o canal de missões no Discord">
-                Inscrever-se no Discord ↗
+              <a href="${DB.discordInvite}" target="_blank" rel="noopener noreferrer" class="btn-gold-primary w-full sm:w-auto flex-1 text-center" title="Acompanhe a campanha no Discord">
+                Acompanhar no Discord ↗
               </a>
             </div>
             <div class="text-xs text-[#8e8778] text-center mt-2.5">
-              A inscrição é feita no canal de missões do Discord. Entre no servidor e consulte a convocação.
+              Inscrições encerradas em 15/10/2026. A campanha segue em andamento no Discord.
             </div>
           </div>
         </div>
@@ -407,15 +407,15 @@
         </div>
 
         <div class="p-3 bg-[#d4af37]/10 border border-[#d4af37]/30 rounded text-xs text-[#f1d27a]">
-          <strong>Instrução de Alistamento:</strong> A inscrição é feita no canal de missões do Discord. Entre no servidor e consulte a convocação da campanha escolhida.
+          <strong>Inscrições encerradas:</strong> o alistamento para esta campanha terminou em 15/10/2026. Acompanhe o andamento e as próximas convocações no Discord.
         </div>
       </div>
     `;
 
     const footerHtml = `
-      <button class="btn-gold-secondary" onclick="window.closeOpModal()">Fechar</button>
+      <button class="btn-gold-secondary" data-call="closeOpModal">Fechar</button>
       <a href="${DB.discordInvite}" target="_blank" rel="noopener noreferrer" class="btn-gold-primary">
-        Inscrever-se no Discord ↗
+        Acompanhar no Discord ↗
       </a>
     `;
 
@@ -575,7 +575,7 @@
     `;
 
     const footerHtml = `
-      <button class="btn-gold-secondary" onclick="window.closeOpModal()">Fechar</button>
+      <button class="btn-gold-secondary" data-call="closeOpModal">Fechar</button>
       ${isFixed
         ? `<a href="${DB.hubUrl}" target="_blank" rel="noopener noreferrer" class="btn-gold-primary">Registrar atividade no Hub ↗</a>`
         : `<a href="${DB.discordInvite}" target="_blank" rel="noopener noreferrer" class="btn-gold-primary">Inscrever-se no Discord ↗</a>`}
@@ -653,7 +653,7 @@
 
     dom.bannerShowcase.innerHTML = `
       <div class="banner-featured-art-frame">
-        <img src="${featuredArt}" alt="${banner.title}" class="banner-featured-art" onerror="this.onerror=null;this.src='assets/valiria_mission.jpg';">
+        <img src="${featuredArt}" alt="${banner.title}" class="banner-featured-art" data-fallback="assets/valiria_mission.jpg">
         <div class="absolute bottom-3 left-3 bg-black/80 px-2.5 py-1 rounded text-xs font-mono border border-white/10 text-[#f1d27a]">
           ✦ COLEÇÃO ATIVA: ${banner.prizes.length} PRÊMIOS
         </div>
@@ -865,7 +865,7 @@
     `;
 
     const footerHtml = `
-      <button class="btn-gold-secondary" onclick="window.closeOpModal()">Fechar</button>
+      <button class="btn-gold-secondary" data-call="closeOpModal">Fechar</button>
     `;
 
     openModal(`Comparativo de Refinos: ${prize.name}`, bodyHtml, footerHtml);
@@ -1009,7 +1009,7 @@
     `;
 
     const footerHtml = `
-      <button class="btn-gold-secondary" onclick="window.closeOpModal()">Fechar</button>
+      <button class="btn-gold-secondary" data-call="closeOpModal">Fechar</button>
     `;
 
     openModal(col.title, bodyHtml, footerHtml);

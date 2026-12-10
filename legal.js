@@ -76,6 +76,22 @@
   document.addEventListener('submit', function (e) {
     if (e.target.hasAttribute && e.target.hasAttribute('data-no-submit')) e.preventDefault();
   }, true);
+  // Elementos role="button" que não são <button> também respondem a Enter e Espaço
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var el = e.target;
+    if (el.tagName === 'BUTTON' || el.getAttribute('role') !== 'button' || !el.hasAttribute('data-call')) return;
+    e.preventDefault();
+    el.click();
+  });
+  // data-fallback="img.jpg" substitui o onerror="..." inline: troca a imagem quebrada uma única vez
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (img.tagName !== 'IMG' || !img.dataset.fallback) return;
+    var fb = img.dataset.fallback;
+    delete img.dataset.fallback;
+    img.src = fb;
+  }, true);
 })();
 
 /* Cabeçalho ganha fundo ao rolar (no desktop ele flutuava por cima do texto). */

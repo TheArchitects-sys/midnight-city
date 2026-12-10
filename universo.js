@@ -1206,7 +1206,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <!-- Conceito Cósmico - Moldura de Arte Higgsfield / Acervo Oficial -->
           <div class="uni-cosmo-concept-artwork mb-6 rounded-2xl overflow-hidden border border-[#d4af37]/40 relative bg-black/80 shadow-2xl group">
             <div class="relative w-full h-56 sm:h-64 overflow-hidden">
-              <img src="${info.img}" alt="${info.title}" class="w-full h-full object-cover object-center filter brightness-95 group-hover:scale-105 transition duration-700" onerror="this.onerror=null; this.src='assets/hero_perpetuos.jpg';">
+              <img src="${info.img}" alt="${info.title}" class="w-full h-full object-cover object-center filter brightness-95 group-hover:scale-105 transition duration-700" data-fallback="assets/hero_perpetuos.jpg">
               <div class="absolute inset-0 bg-gradient-to-t from-[#090818] via-transparent to-transparent"></div>
               <div class="absolute top-3 right-3 text-xs font-mono-tech px-2.5 py-1 rounded bg-black/85 border border-[#d4af37]/50 text-[#f1d27a] font-bold uppercase tracking-wider">
                 ✦ ARTE CONCEITUAL // CÓDICE

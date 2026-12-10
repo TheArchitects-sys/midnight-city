@@ -324,7 +324,7 @@
       return `
         <button type="button" class="prize-card ${isSelected ? 'selected' : ''}" data-prize-id="${p.id}" role="button" aria-selected="${isSelected}">
           <div class="prize-card-media">
-            <img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='assets/valiria_mission.jpg';">
+            <img src="${imgSrc}" alt="${p.name}" loading="lazy" data-fallback="assets/valiria_mission.jpg">
             <span class="prize-card-badge ${badgeClass}">${p.code || 'EXCLUSIVO'}</span>
           </div>
 
@@ -489,7 +489,7 @@
     dom.prizeInspectorMount.innerHTML = `
       <div class="vitrine-layout">
         <figure class="vitrine-art">
-          <img src="${imgSrc}" alt="${p.name}" onerror="this.onerror=null;this.src='assets/valiria_mission.jpg';">
+          <img src="${imgSrc}" alt="${p.name}" data-fallback="assets/valiria_mission.jpg">
           <figcaption>
             <span class="vitrine-code ${badgeClass}">${p.code || 'EXCLUSIVO'}</span>
             ${banner ? `<span class="vitrine-from">${banner.title}</span>` : ''}
@@ -525,7 +525,7 @@
             <a href="${HUB_URL}" target="_blank" rel="noopener noreferrer" class="btn-gold-primary text-xs">
               <span>Orar por este prêmio no Hub</span><span>↗</span>
             </a>
-            <button type="button" class="btn-gold-secondary text-xs" onclick="window.openRefineComparisonModal()">
+            <button type="button" class="btn-gold-secondary text-xs" data-call="openRefineComparisonModal">
               <span>Comparar R1 a R5</span><span>☷</span>
             </button>
           </div>

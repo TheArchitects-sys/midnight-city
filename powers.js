@@ -5217,7 +5217,7 @@
             height="64"
             loading="lazy"
             decoding="async"
-            onerror="this.src='assets/custodio.webp';"
+            data-fallback="assets/custodio.webp"
           >
         </div>
         <span class="agent-ring-label">${god.name.split('/')[0].trim()}</span>
@@ -5740,7 +5740,7 @@
       const facultyPart = res.faculty ? `<span class="res-sep">•</span><span style="color: var(--nt-gold); font-size: 0.7rem;">[${res.faculty}]</span>` : '';
       return `
         <div class="search-deep-result-item ${isSel ? 'is-selected' : ''}" data-idx="${idx}" role="option" aria-selected="${isSel}">
-          <img class="res-thumb" src="${res.thumb}" alt="${res.godName}" onerror="this.src='assets/custodio.webp';" />
+          <img class="res-thumb" src="${res.thumb}" alt="${res.godName}" data-fallback="assets/custodio.webp" />
           <div class="res-info">
             <div class="res-breadcrumb">
               <span class="res-god">${res.godName}</span>

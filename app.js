@@ -14,7 +14,7 @@ if (REDUCED_MOTION && typeof gsap !== 'undefined') gsap.globalTimeline.timeScale
 const DOSSIERS = {
   valiria: {
     titulo: "OPERAÇÃO VALÍRIA: A CIDADE IMPERIAL DE VANAHEIM",
-    subtitulo: "Convocação Aberta da Égide • Temporada 2 • A partir do Nível 1 (1 a 10)",
+    subtitulo: "Convocação da Égide • Temporada 2 • Inscrições encerradas em 15/10/2026",
     local: "Vanaheim / Cidade Fortaleza de Valíria",
     ameaca: "Rhaenys Targaryen & Forças Dracônicas",
     imagem: "assets/valiria_mission.jpg",
@@ -28,12 +28,12 @@ const DOSSIERS = {
 
 Esta convocação não se limita aos agentes mais experientes: todos os personagens poderão se inscrever a partir do Nível 1, abrangendo desde novatos até os veteranos nos Níveis 9 e 10. A Égide não procura apenas poder bruto, mas agentes capazes de sobreviver, investigar, obedecer ordens, improvisar e carregar uma missão que pode mudar o equilíbrio entre reinos, deuses e mortais.
 
-Depois de resgatar os agentes raptados, tudo levará às Ilhas de Sempre Inverno, onde um Fragmento do Caos está escondido — alvo declarado da Rainha Dragão. Inscrições abertas no canal de missões do Discord!`,
+Depois de resgatar os agentes raptados, tudo levará às Ilhas de Sempre Inverno, onde um Fragmento do Caos está escondido — alvo declarado da Rainha Dragão. Inscrições encerradas em 15/10/2026; a operação segue em andamento no Discord.`,
     linkDiscord: "https://discord.gg/RjVKryxCu"
   },
   cairo: {
     titulo: "OPERAÇÃO CAIRO: O FILHO PROIBIDO NAS AREIAS DO OÁSIS FALSO",
-    subtitulo: "Convocação Sensível da Égide • Temporada 2 • A partir do Nível 1 (1 a 10)",
+    subtitulo: "Convocação Sensível da Égide • Temporada 2 • Inscrições encerradas em 15/10/2026",
     local: "Cairo / Oásis Falso & Profundezas do Duat",
     ameaca: "Reivindicação de Ísis & Ecos da Tragédia do Submundo",
     imagem: "assets/cairo_mission.jpg",
@@ -47,7 +47,7 @@ Depois de resgatar os agentes raptados, tudo levará às Ilhas de Sempre Inverno
 
 Esta convocação é aberta para agentes a partir do Nível 1 (acolhendo tanto novatos em início de carreira quanto combatentes de elite nos Níveis 9 e 10): fé, percepção, sensibilidade, coragem e capacidade de fazer escolhas difíceis serão tão vitais quanto armas afiadas. No Cairo, nem toda ameaça surgirá como inimiga declarada: algumas virão como promessa, herança, amor, fé ou chamado divino.
 
-O objetivo é impedir que o Cairo seja preparado para repetir um destino terrível que outra linha temporal não conseguiu conter. Inscreva-se diretamente pelo Discord!`,
+O objetivo é impedir que o Cairo seja preparado para repetir um destino terrível que outra linha temporal não conseguiu conter. Inscrições encerradas em 15/10/2026; a operação segue em andamento no Discord.`,
     linkDiscord: "https://discord.gg/RjVKryxCu"
   }
 };
@@ -1286,7 +1286,7 @@ function initOficiosStage() {
           </div>
 
           <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-            <button onclick="selectOficioForBuilder('${data.formValue}')" class="btn-gold px-6 py-3 rounded text-xs flex items-center gap-2">
+            <button data-call="selectOficioForBuilder" data-arg="${data.formValue}" class="btn-gold px-6 py-3 rounded text-xs flex items-center gap-2">
               <span>USAR ESTE OFÍCIO NO PLANEJADOR</span>
               <span>↓</span>
             </button>
@@ -1847,7 +1847,7 @@ function renderSimLimitModal(stageIdx) {
         <span>${stage.primaryBtnText}</span>
         <span>→</span>
       </a>
-      <button onclick="closeSimLimitModal()" class="btn-secondary-gold py-3.5 px-5 rounded text-xs">
+      <button data-call="closeSimLimitModal" class="btn-secondary-gold py-3.5 px-5 rounded text-xs">
         ${stage.secondaryBtnText}
       </button>
     </div>
@@ -2088,7 +2088,7 @@ window.openDossierModal = function(key) {
   modalBody.innerHTML = `
     <div class="p-6 md:p-8 relative">
       <!-- Botão de Sair no Topo Direito Sobre a Imagem -->
-      <button onclick="closeDossierModal()" aria-label="Fechar Dossiê" class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-black/85 hover:bg-[#c82924] border border-[#d4af37]/40 hover:border-white text-white flex items-center justify-center font-mono-code text-xl transition shadow-2xl cursor-pointer" title="Fechar Dossiê">
+      <button data-call="closeDossierModal" aria-label="Fechar Dossiê" class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-black/85 hover:bg-[#c82924] border border-[#d4af37]/40 hover:border-white text-white flex items-center justify-center font-mono-code text-xl transition shadow-2xl cursor-pointer" title="Fechar Dossiê">
         ✕
       </button>
 
@@ -2135,12 +2135,12 @@ window.openDossierModal = function(key) {
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10">
-        <a href="${dossier.linkDiscord}" target="_blank" class="btn-gold px-8 py-3.5 rounded text-xs tracking-wider flex items-center gap-2">
+        <a href="${dossier.linkDiscord}" target="_blank" rel="noopener noreferrer" class="btn-gold px-8 py-3.5 rounded text-xs tracking-wider flex items-center gap-2">
           <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          <span>INSCREVER-SE PELO DISCORD</span>
+          <span>ACOMPANHAR NO DISCORD</span>
           <span>→</span>
         </a>
-        <button onclick="closeDossierModal()" class="btn-secondary-gold px-6 py-3 rounded text-xs">
+        <button data-call="closeDossierModal" class="btn-secondary-gold px-6 py-3 rounded text-xs">
           FECHAR DOSSIÊ
         </button>
       </div>
@@ -3756,7 +3756,7 @@ function initPowersPage() {
     }
 
     grid.innerHTML = filtered.map(god => `
-      <div tabindex="0" role="button" aria-label="Abrir árvore de poderes de ${god.name}" onkeydown="if(event.key==='Enter'||event.key===' '){openPowerModal('${god.id}'); event.preventDefault();}" class="glass-panel p-6 rounded-2xl border border-white/10 hover:border-[#d4af37]/60 transition cursor-pointer flex flex-col justify-between group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d27a]" onclick="openPowerModal('${god.id}')">
+      <div tabindex="0" role="button" aria-label="Abrir árvore de poderes de ${god.name}" class="glass-panel p-6 rounded-2xl border border-white/10 hover:border-[#d4af37]/60 transition cursor-pointer flex flex-col justify-between group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d27a]" data-call="openPowerModal" data-arg="${god.id}">
         <div>
           <div class="flex items-center justify-between mb-3">
             <span class="w-9 h-9 rounded-lg bg-black/60 border border-[#d4af37]/30 flex items-center justify-center p-1">${getDivinityIconSvg(god.id)}</span>
@@ -4148,8 +4148,8 @@ PROTOCOLO DA ORDEM:
 // 15. PÁGINA ENDGAME: ABISMO, BERÇÁRIO E UNIVERSO SIMULADO (endgame.html)
 // ==========================================================================
 const ABYSS_FLOORS = {
-  1: { title: "POSTO AVANÇADO DE RESSON (FRONTEIRA NAVARRE / POROMIEL)", level: "NÍVEL 1+", danger: "35%", modifier: "Névoa de Resson: Maldição de Poromiel dobra o custo de mana. Bênção de Amari concede imunidade a debuffs aos Empyreans.", boss: "Catriona Cordella (Rota 11A) / Ondas de Keres & Harpias", rewards: "+600 Golds • +1.500 EXP • 30 Orações • 4 Artefatos • 2 Joias do Destino" },
-  2: { title: "A FÚRIA DE POROMIEL (CAMPE & CATRIONA CORDELLA)", level: "NÍVEL 3+", danger: "55%", modifier: "Geada Laminar: Reduz velocidade em 30%. Garras de Cristal e Heartbreak infligem estilhaçamento.", boss: "Campe (Carcereira do Tártaro) & Catriona Cordella (6.800 HP)", rewards: "+1.200 Golds • +3.000 EXP • 60 Orações • 8 Artefatos • 4 Joias do Destino" },
+  1: { title: "A FÚRIA DE POROMIEL (CORTE DA ABUNDÂNCIA)", level: "NÍVEL 3+", danger: "55%", modifier: "Maré Branca: cura acima do HP máximo vira HP Fictício nos inimigos. Ativos custam o dobro de mana.", boss: "Ente da Abundância & Pseudo Titânia / Campe da Abundância & David Sanitas", rewards: "+1.200 Golds • +3.000 EXP • 60 Orações • 8 Artefatos • 4 Joias do Destino" },
+  2: { title: "POSTO AVANÇADO DE RESSON (FRONTEIRA NAVARRE / POROMIEL)", level: "NÍVEL 1+", danger: "35%", modifier: "Névoa de Resson: Maldição de Poromiel dobra o custo de mana. Bênção de Amari concede imunidade a debuffs aos Empyreans.", boss: "Catriona Cordella (Rota 11A) / Invocadora, Campe e Espectros dos Ermos", rewards: "+600 Golds • +1.500 EXP • 30 Orações • 4 Artefatos • 2 Joias do Destino" },
   3: { title: "BERÇÁRIO ABISSAL: O ÚTERO DO TÁRTARO (LÂMIA)", level: "NÍVEL 7+", danger: "75%", modifier: "Canção do Desespero: Teste de Vontade para não perder a ação. Familiares sofrem dano de reflexo.", boss: "Lâmia (A Devoradora de Esperança)", rewards: "+900 Golds • +2.500 EXP • 30 a 60 Orações • 4 a 6 Artefatos • 1 a 4 Joias do Destino" },
   4: { title: "BERÇÁRIO ABISSAL: O ÚTERO DO TÁRTARO (MEDUSA)", level: "NÍVEL 7+", danger: "85%", modifier: "Olhar Petrificante: Sempre age 1º na rodada. Buff de +1k a +5k HP e +50 a +200 DEF.", boss: "Medusa (A Rainha das Górgones)", rewards: "+900 Golds • +2.500 EXP • 40 a 60 Orações • 5 Artefatos • 2 Joias do Destino" },
   5: { title: "BERÇÁRIO ABISSAL: O ÚTERO DO TÁRTARO (PORCA CARMONIANA)", level: "NÍVEL 7+", danger: "95%", modifier: "Colosso de Gaia (30 metros): Sempre age 1º. Buff colossal de até +370k HP e +400 DEF em Morte Súbita!", boss: "Porca Carmoniana (Matriarca das Aberrações)", rewards: "+1.800 Golds • +5.000 EXP • 60 Orações • 6 Artefatos • 4 Joias do Destino" },
