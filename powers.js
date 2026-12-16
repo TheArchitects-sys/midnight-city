@@ -80,6 +80,11 @@
     tique: "ΤΥΧΗ",
     bruxas: "OCCULTUM",
     'congregacao-bruxas': "OCCULTUM",
+    lycans: "LUPUS",
+    guardioes: "GAIDIN",
+    taveren: "TA'VEREN",
+    'aes-sedai': "TAR VALON",
+    empyrean: "BASGIATH",
     igreja: "ECCLESIA",
     'santa-igreja': "ECCLESIA",
     'torre-relogio': "CHALDEA",
@@ -469,139 +474,17 @@
     });
   }
 
-  const FACULTIES = [
-          {
-            id: 'Todas',
-            name: 'Passivas Universais (Base da Torre)',
-            heroTitle: 'MAGOS DA TORRE',
-            displayName: 'Magos da Torre (Base)',
-            title: 'Associação dos Magos de Westminster • Tradição Arcana & Passivas Universais',
-            role: 'Fundamentos Herméticos, Circuitos & Passivas Universais',
-            quote: 'Magecraft não é magia verdadeira; é a ciência humana de imitar o impossível através de fórmulas, circuitos e disciplina absoluta.',
-            lore: 'A prestigiada e rigorosa instituição arcana sob Westminster. Quatro grandes faculdades dedicadas ao estudo do éter, biologia espiritual e evocação, além das disciplinas teóricas e práticas.',
-            img: 'assets/Seletor Imagem 2D/imagens sem fundo/seletor 2d mago da torre astro.webp',
-            icon: 'ph-compass',
-            primaryClass: 'delirio',
-            secondaryClass: 'sonho',
-            classes: ['delirio', 'sonho'],
-            docLink: 'https://docs.google.com/document/d/1yR_yC02e5y79bE62f8h6yK5_wL4g8M1/preview'
-          },
-          {
-            id: 'Astromancia',
-            name: 'Astromancia',
-            heroTitle: 'ASTROMANCIA',
-            displayName: 'Mago Astromante',
-            title: 'Faculdade de Astromancia • Lorde Animusphere & Alinhamento Celestial',
-            role: 'Controle Gravitacional, Zonas Celestes & Balística Estelar',
-            quote: 'As estrelas não apenas observam a Terra; elas gravam as leis fundamentais do cosmos em cada raio de luz que atravessa o vácuo.',
-            lore: 'Liderada pela nobre linhagem Animusphere em Chaldea/Westminster, a Faculdade de Astromancia decifra o mapa dos corpos celestes. Seus magos canalizam a luz das estrelas mortas, manipulam campos gravitacionais e projetam raios estelares devastadores a partir de coordenadas celestiais.',
-            img: 'assets/Seletor Imagem 2D/imagens sem fundo/seletor 2d mago da torre astro.webp',
-            icon: 'ph-planet',
-            primaryClass: 'destino',
-            secondaryClass: 'sonho',
-            classes: ['destino', 'sonho'],
-            docLink: 'https://docs.google.com/document/d/1yR_yC02e5y79bE62f8h6yK5_wL4g8M1/preview'
-          },
-          {
-            id: 'Biologia Espiritual',
-            name: 'Biologia Espiritual',
-            heroTitle: 'BIOLOGIA ESPIRITUAL',
-            displayName: 'Biólogo Espiritual',
-            title: 'Faculdade de Biologia Espiritual • Alquimia Orgânica & Homúnculos',
-            role: 'Transmutação Corpórea, Bio-Reforço & Homúnculos',
-            quote: 'A carne humana é uma obra incompleta. Com o éter primordial e circuitos refinados, aperfeiçoamos a própria centelha vital.',
-            lore: 'Especializada na transmutação orgânica, enxertos quiméricos e criação de homúnculos autônomos. Os magos desta faculdade reescrevem o fluxo celular, regeneram tecidos letais em segundos e utilizam tecidos modificados para canalizar quantidades titânicas de mana sem colapso físico.',
-            img: 'assets/Seletor Imagem 2D/imagens sem fundo/seletor 2d biologia espiritual.webp',
-            icon: 'ph-dna',
-            primaryClass: 'desespero',
-            secondaryClass: 'desejo',
-            classes: ['desespero', 'desejo'],
-            docLink: 'https://docs.google.com/document/d/1yR_yC02e5y79bE62f8h6yK5_wL4g8M1/preview'
-          },
-          {
-            id: 'Conjuração',
-            name: 'Conjuração',
-            heroTitle: 'CONJURAÇÃO',
-            displayName: 'Mago Conjurador',
-            title: 'Faculdade de Conjuração • Selos de Comando & Pactos Elementais',
-            role: 'Invocação Dimensional, Círculos de Contenção & Selos',
-            quote: 'Um contrato bem selado é mais inquebrável que as muralhas de Troia. Convoque apenas o que sua vontade puder subjugar.',
-            lore: 'Mestres na geometria sagrada de círculos mágicos, contratos planares e materialização forçada de entidades elementais. Esta faculdade constrói barreiras táteis invioláveis, sela portais rúnicos e convoca constructos etéreos para subjugar campos de batalha inteiros.',
-            img: 'assets/Seletor Imagem 2D/imagens sem fundo/seletor 2d mago da torre conjurador.webp',
-            icon: 'ph-seal',
-            primaryClass: 'delirio',
-            secondaryClass: 'sonho',
-            classes: ['delirio', 'sonho'],
-            docLink: 'https://docs.google.com/document/d/1yR_yC02e5y79bE62f8h6yK5_wL4g8M1/preview'
-          },
-          {
-            id: 'Evocação Espiritual',
-            name: 'Evocação Espiritual',
-            heroTitle: 'EVOCAÇÃO ESPIRITUAL',
-            displayName: 'Evocador Espiritual',
-            title: 'Faculdade de Evocação Espiritual • Mediunidade & Lâminas da Alma',
-            role: 'Canalização Astral, Dano Espiritual & Mediunidade Bélica',
-            quote: 'Os mortos nunca descansam de verdade em Westminster; eles aguardam o condutor que concederá voz à sua lâmina espectral.',
-            lore: 'A faculdade mais próxima das sombras do submundo. Seus praticantes estabelecem sintonias com almas heróicas e espectros ancestrais, transformando o próprio mana em ectoplasma cortante e convocando a fúria das lendas caídas diretamente sobre os inimigos.',
-            img: 'assets/Seletor Imagem 2D/imagens sem fundo/seletor 2d mago da torre evocacao espiritual.webp',
-            icon: 'ph-ghost',
-            primaryClass: 'delirio',
-            secondaryClass: 'desespero',
-            classes: ['delirio', 'desespero'],
-            docLink: 'https://docs.google.com/document/d/1yR_yC02e5y79bE62f8h6yK5_wL4g8M1/preview'
-          },
-          {
-            id: 'Mago de Armas',
-            name: 'Mago de Armas',
-            status: 'development',
-            heroTitle: 'MAGO DE ARMAS',
-            displayName: 'Mago de Armas (Em Desenvolvimento)',
-            title: 'Faculdade de Engenharia Mágica • Armamento Arcano',
-            role: 'Faculdade em Desenvolvimento Canônico',
-            quote: 'O melhor feitiço é aquele que atinge o alvo antes que o cântico adversário termine a primeira estrofe.',
-            lore: 'Faculdade institucional mencionada nas tradições de Westminster. Conforme o padrão editorial da Auditoria v3, suas regras e lista de poderes aguardam documento canônico próprio aprovado.',
-            img: 'assets/Seletor Imagem 2D/imagens sem fundo/seletor 2d mago da torre arma.webp',
-            icon: 'ph-sword',
-            primaryClass: 'delirio',
-            secondaryClass: 'destruicao',
-            classes: ['delirio', 'destruicao'],
-            docLink: null
-          },
-          {
-            id: 'Gramática Rúnica',
-            name: 'Gramática Rúnica',
-            status: 'development',
-            heroTitle: 'GRAMÁTICA RÚNICA',
-            displayName: 'Praticante Rúnico (Em Desenvolvimento)',
-            title: 'Faculdade de Linguística Sagrada • Runas Nórdicas',
-            role: 'Faculdade em Desenvolvimento Canônico',
-            quote: 'As palavras esculpidas na madeira e na pedra não pedem permissão ao mundo: elas ordenam e a realidade obedece.',
-            lore: 'Faculdade institucional focada nas línguas proto-germânicas e runas. Suas regras e lista de poderes aguardam documento canônico próprio aprovado.',
-            img: 'assets/Seletor Imagem 2D/imagens sem fundo/seletor 2d mago da torre dramatica runica.webp',
-            icon: 'ph-scroll',
-            primaryClass: 'delirio',
-            secondaryClass: 'destino',
-            classes: ['delirio', 'destino'],
-            docLink: null
-          },
-          {
-            id: 'Física Etérea',
-            name: 'Física Etérea',
-            status: 'development',
-            heroTitle: 'FÍSICA ETÉREA',
-            displayName: 'Físico Etéreo (Em Desenvolvimento)',
-            title: 'Faculdade de Física Etérea • Teoria Unificada do Éter',
-            role: 'Faculdade em Desenvolvimento Canônico',
-            quote: 'Se a física newtoniana descreve as massas, o éter dita como a energia deve se curvar.',
-            lore: 'Faculdade institucional de modelagem matemática das correntes de éter. Suas regras e lista de poderes aguardam documento canônico próprio aprovado.',
-            img: 'assets/Seletor Imagem 2D/imagens sem fundo/seletor 2d mago da torre fisica eterea.webp',
-            icon: 'ph-atom',
-            primaryClass: 'delirio',
-            secondaryClass: 'sonho',
-            classes: ['delirio', 'sonho'],
-            docLink: null
-          }
-        ];
+  // Divisões (escolas da Torre, ordens da Santa Igreja, Sinetes de Empyrean) vêm de god.divisions
+  let FACULTIES = [];
+  const hasDivisions = g => !!(g && Array.isArray(g.divisions) && g.divisions.length);
+  function activeDivisionId(god) {
+    if (!hasDivisions(god)) return null;
+    return god.divisions.some(d => d.id === state.selectedFaculty) ? state.selectedFaculty : god.divisions[0].id;
+  }
+  function divisionChoices(god, choices) {
+    const fac = activeDivisionId(god);
+    return fac ? choices.filter(c => c.faculty === fac) : choices;
+  }
 
   function renderGodSelector(godId) {
     const god = state.divinities.find(d => d.id === godId) || state.divinities[0];
@@ -839,14 +722,12 @@
     const centerStageEl = document.getElementById('agent-center-stage');
     const hudControlsEl = document.getElementById('stage-3d-hud-controls');
     if (facultyTopBar && facultyPillsContainer) {
-      if (god.id === 'torre-relogio') {
+      if (hasDivisions(god)) {
         if (centerStageEl) centerStageEl.classList.add('is-torre');
         if (hudControlsEl) hudControlsEl.classList.add('is-torre');
         facultyTopBar.style.display = 'flex';
-        // FACULTIES moved to outer scope
-
-        // "Todas" como padrão ao carregar
-        state.selectedFaculty = state.selectedFaculty || 'Todas';
+        FACULTIES = god.divisions;
+        state.selectedFaculty = activeDivisionId(god);
 
         function selectFaculty(fac, preserveChoiceIndex) {
           state.selectedFaculty = fac.id;
@@ -918,7 +799,7 @@
         if (centerStageEl) centerStageEl.classList.remove('is-torre');
         if (hudControlsEl) hudControlsEl.classList.remove('is-torre');
         if (facultyTopBar) facultyTopBar.style.display = 'none';
-        state.selectedFaculty = 'Todas';
+        FACULTIES = [];
       }
     }
 
@@ -1311,7 +1192,12 @@
       vampiros: "Eles nos caçam, nos temem e nos insultam com o nome de parasitas nas esquinas enevoadas de Londres, mas não passam de efêmeros condenados à decomposição biológica que nós vencemos eras atrás. Ao aceitar o abraço do sangue primordial e se unir à nossa nobreza imortal, você cruzou uma fronteira da qual jamais regressará. Não sinta culpa pelo tributo da carne; o predador não se desculpa diante da presa. Mantenha sua elegância aristocrática, saboreie a eternidade e governe as sombras com distinção.",
       merlin: "Avalon não esquece os seus dragões nem os arquitetos dos grandes mistérios. A magia reside na fronteira entre a sabedoria profética e a audácia de forjar um novo amanhecer para o mundo.",
       'ordem-merlin': "As brumas de Avalon guardam a memória de um tempo em que reis se ajoelhavam perante os conselhos dos magos e a honra era o pilar mais inquebrável da cavalaria. Ao jurar fidelidade à Ordem de Merlin e empunhar o cajado da sabedoria antiga, você aceitou o fardo solene de defender o equilíbrio entre o mundo dos homens e os mistérios esquecidos. Não se deixe corromper pela arrogância nem subjugue sua arte ao benefício próprio. Seja a luz que dissipa o pesadelo e o guardião da aliança eterna.",
-      anfitrite: "Os homens olham para as marés de superfície e acreditam que Poseidon governa toda a vastidão líquida, mas é no silêncio insondável do abismo que o meu cetro reina supremo. Se você ouviu o sussurro das fossas oceânicas e teve a sabedoria de me escolher como sua mãe, entenda a profundidade da sua alma: não se agite como espuma efêmera na praia. Seja a pressão colossal que esmaga os cascos de aço e a correnteza invisível que arrasta tudo para o meu reino. O abismo é a sua verdadeira casa."
+      anfitrite: "Os homens olham para as marés de superfície e acreditam que Poseidon governa toda a vastidão líquida, mas é no silêncio insondável do abismo que o meu cetro reina supremo. Se você ouviu o sussurro das fossas oceânicas e teve a sabedoria de me escolher como sua mãe, entenda a profundidade da sua alma: não se agite como espuma efêmera na praia. Seja a pressão colossal que esmaga os cascos de aço e a correnteza invisível que arrasta tudo para o meu reino. O abismo é a sua verdadeira casa.",
+      lycans: "Os poetas de Londres ainda juram que foi a Lua quem nos fez, e nós deixamos que acreditem: é mais fácil para eles temer o céu do que o chão que pisam. O seu sangue veio da terra muito antes de existir qualquer cidade sobre ela. Se ele acordou em você e você aceitou correr com a Primeira Matilha, aprenda as Cinco Peles como quem aprende a respirar: Hominídea para andar entre eles, Crinos quando não houver mais conversa. Escolha quanto da fera mostrar. Só nunca finja que ela não está aí.",
+      guardioes: "Você vai passar a vida alguns passos atrás de outra pessoa, e ninguém nesta cidade vai saber o seu nome. Aceite isso hoje. O vínculo que a Torre teceu entre você e a sua Aes Sedai não se desfaz com cansaço, medo ou orgulho: você vai sentir a dor dela antes que ela grite e saber onde ela está de olhos fechados. Mantenha o manto em movimento e a mão perto do cabo. Onde ela for, você chega primeiro. Quando ela cair, você ainda estará de pé.",
+      taveren: "Ninguém pediu a sua opinião quando os fios começaram a se curvar na sua direção. A Roda gira, tece o Padrão com a vida de todos e, de tempos em tempos, precisa de um nó que segure a trama no lugar. Agora o nó é você. Amigos tomarão decisões que nunca tomariam, estranhos cruzarão o seu caminho na hora exata, e o acaso vai parar de parecer acaso. Não confunda isso com sorte, nem com favor. Cumpra o que o Padrão precisa de você; depois ele solta os fios e segue tecendo.",
+      'aes-sedai': "A Torre Branca não aceita quem quer poder. Aceita quem suporta carregá-lo. Ao prestar os Três Juramentos, você abriu mão da mentira para sempre: cada palavra sua será verdadeira, e por isso terá de aprender a dizer muito sem dizer tudo. A Fonte vai responder ao seu chamado, nunca à sua raiva. Use o anel da serpente onde todos possam vê-lo, escolha o seu Guardião com mais cuidado do que escolheria um marido e mantenha o rosto sereno quando o mundo inteiro estiver gritando.",
+      empyrean: "Você atravessou o Parapeito, sobreviveu ao Crisol e ainda estava de pé no dia em que um dragão olhou para você e decidiu não queimá-lo. Isso não faz de você um herói, cadete; faz de você útil. O vínculo agora corre no seu sangue, e o Sinete que nasceu dele mostra o que a sua alma sempre escondeu. Em Navarre, os poderes que você trouxe de Londres não respondem. Restam você, o seu dragão e o que os dois conseguirem fazer juntos. Voe como quem já perdeu tudo uma vez."
     };
     return messages[godId] || "Você carrega o sangue imortal em suas veias. Honre a linhagem arcana e conquiste seu lugar entre as constelações perpétuas.";
   }
@@ -1390,7 +1276,14 @@
     ctx.fillStyle = '#94a3b8';
     ctx.font = '14px "Segoe UI", Roboto, sans-serif';
     ctx.letterSpacing = '4px';
-    ctx.fillText('RECONHECIMENTO DE PATERNIDADE DIVINA', 512, 190);
+    const BACK_SUBTITLES = {
+      lycans: 'RECONHECIMENTO DO SANGUE DA TERRA',
+      guardioes: 'JURAMENTO DO VÍNCULO',
+      taveren: 'REGISTRO DO PADRÃO',
+      'aes-sedai': 'OS TRÊS JURAMENTOS',
+      empyrean: 'REGISTRO DE VÍNCULO DRACÔNICO'
+    };
+    ctx.fillText(BACK_SUBTITLES[god.id] || 'RECONHECIMENTO DE PATERNIDADE DIVINA', 512, 190);
 
     // Linha Divisória Superior com Losango Central
     ctx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
@@ -3964,6 +3857,216 @@
       rebirthRing.name = 'relicRing1';
       rebirthRing.rotation.x = Math.PI * 0.44;
       relicGroup.add(rebirthRing);
+    } else if (godId === 'lycans') {
+      // 36. LYCANS: TOTEM DO SANGUE DA TERRA (a terra faz o lobo; a lua só o regula)
+      const earthStoneMat = new THREE.MeshStandardMaterial({ color: 0x2b2118, roughness: 0.85, metalness: 0.05, flatShading: true });
+      const fangMat = new THREE.MeshStandardMaterial({ color: 0x8f8470, roughness: 0.6, metalness: 0.0 });
+      const amberMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.1, metalness: 0.2, emissive: 0xd97706, emissiveIntensity: 1.1 });
+      const moonSilverMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.95, roughness: 0.12, emissive: 0x94a3b8, emissiveIntensity: 0.45 });
+
+      // Pedra bruta da Primeira Matilha
+      const stone = new THREE.Mesh(new THREE.DodecahedronGeometry(0.075, 0), earthStoneMat);
+      stone.scale.set(1.15, 0.8, 1);
+      stone.position.y = -0.14;
+      stone.castShadow = true;
+      relicGroup.add(stone);
+
+      // Cinco presas, uma para cada Pele (Hominídea, Glabro, Crinos, Hispo, Lupus)
+      [-0.62, -0.31, 0, 0.31, 0.62].forEach((tilt, i) => {
+        const len = i === 2 ? 0.30 : (i === 1 || i === 3 ? 0.24 : 0.18);
+        const fang = new THREE.Mesh(new THREE.ConeGeometry(0.016, len, 10), fangMat);
+        fang.position.set(Math.sin(tilt) * 0.05, -0.09 + len * 0.5 * Math.cos(tilt), 0);
+        fang.rotation.z = -tilt;
+        fang.castShadow = true;
+        relicGroup.add(fang);
+      });
+
+      // Olho âmbar da fera cravado na pedra
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.018, 14, 14), amberMat);
+      eye.position.set(0, -0.14, 0.066);
+      relicGroup.add(eye);
+
+      // Cordão de couro amarrando o totem
+      const cord = new THREE.Mesh(new THREE.TorusGeometry(0.082, 0.005, 8, 32), earthStoneMat);
+      cord.rotation.x = Math.PI * 0.5;
+      cord.position.y = -0.11;
+      relicGroup.add(cord);
+
+      // A lua em órbita: regula, não cria
+      const moonRing = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.005, 12, 40, Math.PI * 1.55), moonSilverMat);
+      moonRing.name = 'relicRing1';
+      moonRing.rotation.x = Math.PI * 0.42;
+      relicGroup.add(moonRing);
+
+    } else if (godId === 'guardioes') {
+      // 37. GUARDIÕES: A ESPADA DO GAIDIN (lâmina curva de um gume, empunhadura longa)
+      const bladeSteelMat = new THREE.MeshStandardMaterial({ color: 0xcfd8e3, metalness: 0.55, roughness: 0.22, emissive: 0x94a3b8, emissiveIntensity: 0.25 });
+      const gripMat = new THREE.MeshStandardMaterial({ color: 0x1f2a1e, roughness: 0.7, metalness: 0.1 });
+      const bronzeMat = new THREE.MeshStandardMaterial({ color: 0xb08d57, metalness: 0.9, roughness: 0.22, emissive: 0x5c4320, emissiveIntensity: 0.25 });
+      const cloakMat = new THREE.MeshStandardMaterial({ color: 0x4b5d52, transparent: true, opacity: 0.55, roughness: 0.3, metalness: 0.4, emissive: 0x2f3e36, emissiveIntensity: 0.6 });
+
+      // Lâmina levemente curva, gume único
+      const bladeShape = new THREE.Shape();
+      bladeShape.moveTo(-0.014, -0.02);
+      bladeShape.lineTo(0.012, -0.02);
+      bladeShape.quadraticCurveTo(0.030, 0.22, 0.004, 0.44);
+      bladeShape.lineTo(-0.012, 0.40);
+      bladeShape.quadraticCurveTo(0.008, 0.20, -0.014, -0.02);
+      const bladeGeom = new THREE.ExtrudeGeometry(bladeShape, { depth: 0.006, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.002, bevelSegments: 2 });
+      bladeGeom.translate(0, 0, -0.003);
+      const blade = new THREE.Mesh(bladeGeom, bladeSteelMat);
+      blade.castShadow = true;
+      relicGroup.add(blade);
+
+      // Guarda circular (tsuba) de bronze
+      const guard = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.008, 24), bronzeMat);
+      guard.position.y = -0.024;
+      relicGroup.add(guard);
+
+      // Empunhadura longa de duas mãos com tramas de couro
+      const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.012, 0.17, 12), gripMat);
+      grip.position.y = -0.115;
+      relicGroup.add(grip);
+      for (let i = 0; i < 6; i++) {
+        const wrap = new THREE.Mesh(new THREE.TorusGeometry(0.0125, 0.0028, 6, 16), bronzeMat);
+        wrap.rotation.x = Math.PI * 0.5;
+        wrap.position.y = -0.045 - i * 0.028;
+        relicGroup.add(wrap);
+      }
+      const pommel = new THREE.Mesh(new THREE.SphereGeometry(0.016, 12, 12), bronzeMat);
+      pommel.position.y = -0.205;
+      relicGroup.add(pommel);
+
+      // O manto que muda de cor: um véu orbitando a lâmina
+      const cloakRing = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.012, 6, 40, Math.PI * 1.2), cloakMat);
+      cloakRing.name = 'relicRing1';
+      cloakRing.rotation.x = Math.PI * 0.45;
+      relicGroup.add(cloakRing);
+
+    } else if (godId === 'taveren') {
+      // 38. TA'VEREN: A RODA DO TEMPO & OS FIOS QUE SE CURVAM
+      const wheelMat = new THREE.MeshStandardMaterial({ color: 0xc9a227, metalness: 0.93, roughness: 0.16, emissive: 0x7a5c12, emissiveIntensity: 0.35 });
+      const threadMat = new THREE.MeshStandardMaterial({ color: 0xffe08a, metalness: 0.6, roughness: 0.2, emissive: 0xfacc15, emissiveIntensity: 1.0 });
+      const knotMat = new THREE.MeshStandardMaterial({ color: 0xfff7d6, roughness: 0.05, metalness: 0.1, emissive: 0xffd166, emissiveIntensity: 1.6 });
+
+      // A Roda: aro e sete raios
+      const wheel = new THREE.Group();
+      wheel.name = 'relicRing2';
+      wheel.add(new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.010, 12, 48), wheelMat));
+      for (let i = 0; i < 7; i++) {
+        const a = (i / 7) * Math.PI * 2;
+        const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.13, 6), wheelMat);
+        spoke.position.set(Math.cos(a) * 0.065, Math.sin(a) * 0.065, 0);
+        spoke.rotation.z = a - Math.PI * 0.5;
+        wheel.add(spoke);
+      }
+      relicGroup.add(wheel);
+
+      // O nó do Padrão: os fios do aro se curvam até ele
+      const knot = new THREE.Mesh(new THREE.SphereGeometry(0.02, 18, 18), knotMat);
+      relicGroup.add(knot);
+      for (let i = 0; i < 9; i++) {
+        const a = (i / 9) * Math.PI * 2 + 0.2;
+        const start = new THREE.Vector3(Math.cos(a) * 0.13, Math.sin(a) * 0.13, 0);
+        const mid = new THREE.Vector3(Math.cos(a + 0.9) * 0.075, Math.sin(a + 0.9) * 0.075, (i % 2 ? 1 : -1) * 0.05);
+        const curve = new THREE.CatmullRomCurve3([start, mid, new THREE.Vector3(0, 0, 0)]);
+        relicGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.0022, 5, false), threadMat));
+      }
+
+      const weaveRing = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.003, 8, 48), threadMat);
+      weaveRing.name = 'relicRing1';
+      weaveRing.rotation.x = Math.PI * 0.4;
+      relicGroup.add(weaveRing);
+
+    } else if (godId === 'aes-sedai') {
+      // 39. AES SEDAI: O ANEL DA GRANDE SERPENTE & A CHAMA BRANCA DE TAR VALON
+      const serpentGoldMat = new THREE.MeshStandardMaterial({ color: 0xe6c15a, metalness: 0.96, roughness: 0.12, emissive: 0x8a6a1c, emissiveIntensity: 0.4 });
+      const whiteFlameMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.05, metalness: 0.05, emissive: 0xf1f5ff, emissiveIntensity: 1.4, transparent: true, opacity: 0.95 });
+      const saidarMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.7, roughness: 0.1, metalness: 0.2, emissive: 0xe2e8f0, emissiveIntensity: 0.9 });
+
+      // Corpo da serpente: um anel quase fechado, de pé
+      const serpentBody = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.017, 16, 64, Math.PI * 1.9), serpentGoldMat);
+      serpentBody.rotation.z = Math.PI * 0.5 + Math.PI * 0.05;
+      serpentBody.castShadow = true;
+      relicGroup.add(serpentBody);
+
+      // A cabeça morde a própria cauda
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.022, 14, 12), serpentGoldMat);
+      head.scale.set(1.0, 0.75, 1.35);
+      head.position.set(-0.03, 0.10, 0.012);
+      relicGroup.add(head);
+      const tail = new THREE.Mesh(new THREE.ConeGeometry(0.012, 0.05, 10), serpentGoldMat);
+      tail.rotation.z = Math.PI * 0.5;
+      tail.position.set(0.02, 0.104, 0);
+      relicGroup.add(tail);
+      // Escamas: pequenos anéis ao longo do corpo
+      for (let i = 0; i < 14; i++) {
+        const a = Math.PI * 0.6 + (i / 14) * Math.PI * 1.8;
+        const scale = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.0025, 6, 14), serpentGoldMat);
+        scale.position.set(Math.cos(a) * 0.105, Math.sin(a) * 0.105, 0);
+        scale.rotation.y = Math.PI * 0.5;
+        scale.rotation.x = a;
+        relicGroup.add(scale);
+      }
+
+      // A Chama de Tar Valon no centro do anel
+      const flameProfile = [];
+      for (let i = 0; i <= 16; i++) {
+        const t = i / 16;
+        flameProfile.push(new THREE.Vector2(Math.sin(Math.PI * t) * 0.034 * (1 - t * 0.55), -0.05 + t * 0.12));
+      }
+      const flame = new THREE.Mesh(new THREE.LatheGeometry(flameProfile, 24), whiteFlameMat);
+      relicGroup.add(flame);
+
+      // Os fios de saidar tecidos em volta
+      const weave = new THREE.Mesh(new THREE.TorusKnotGeometry(0.14, 0.0025, 120, 6, 2, 5), saidarMat);
+      weave.name = 'relicRing1';
+      relicGroup.add(weave);
+
+    } else if (godId === 'empyrean') {
+      // 40. EMPYREAN: ESCAMA DE DRAGÃO NEGRO & A MARCA DA REBELIÃO EM BRASA
+      const obsidianScaleMat = new THREE.MeshStandardMaterial({ color: 0x14161c, metalness: 0.75, roughness: 0.22, emissive: 0x1e1b4b, emissiveIntensity: 0.2 });
+      const emberMat = new THREE.MeshStandardMaterial({ color: 0x7c1d06, roughness: 0.45, metalness: 0.1, emissive: 0xc2410c, emissiveIntensity: 0.85 });
+      const stormMat = new THREE.MeshStandardMaterial({ color: 0xa5b4fc, metalness: 0.6, roughness: 0.15, emissive: 0x818cf8, emissiveIntensity: 1.1 });
+
+      // Escama em gota, ponta para baixo
+      const scaleShape = new THREE.Shape();
+      scaleShape.moveTo(0, -0.21);
+      scaleShape.quadraticCurveTo(0.13, -0.02, 0.10, 0.12);
+      scaleShape.quadraticCurveTo(0.06, 0.20, 0, 0.21);
+      scaleShape.quadraticCurveTo(-0.06, 0.20, -0.10, 0.12);
+      scaleShape.quadraticCurveTo(-0.13, -0.02, 0, -0.21);
+      const scaleGeom = new THREE.ExtrudeGeometry(scaleShape, { depth: 0.018, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 3 });
+      scaleGeom.center();
+      const dragonScale = new THREE.Mesh(scaleGeom, obsidianScaleMat);
+      dragonScale.castShadow = true;
+      relicGroup.add(dragonScale);
+
+      // Crista central da escama
+      const ridge = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.009, 0.34, 6), obsidianScaleMat);
+      ridge.position.z = 0.024;
+      relicGroup.add(ridge);
+
+      // A Marca da Rebelião: cicatriz de chama, bruta e irregular, gravada em brasa
+      const markShape = new THREE.Shape();
+      markShape.moveTo(0, -0.07);
+      markShape.bezierCurveTo(0.05, -0.04, 0.02, 0.0, 0.045, 0.05);
+      markShape.bezierCurveTo(0.02, 0.03, 0.025, 0.07, 0.005, 0.10);
+      markShape.bezierCurveTo(-0.005, 0.06, -0.035, 0.07, -0.02, 0.03);
+      markShape.bezierCurveTo(-0.05, 0.01, -0.04, -0.04, 0, -0.07);
+      const mark = new THREE.Mesh(new THREE.ExtrudeGeometry(markShape, { depth: 0.006, bevelEnabled: false }), emberMat);
+      mark.position.set(-0.04, -0.02, 0.022);
+      relicGroup.add(mark);
+
+      // A tempestade do Sinete orbitando a escama
+      const stormRing = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.004, 8, 6), stormMat);
+      stormRing.name = 'relicRing1';
+      stormRing.rotation.x = Math.PI * 0.4;
+      relicGroup.add(stormRing);
+      const emberRing = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.003, 8, 40, Math.PI), emberMat);
+      emberRing.name = 'relicRing2';
+      relicGroup.add(emberRing);
+
     } else {
       // Fallback Decorativo: Astrolábio Celestial
       const sigilGeom = new THREE.TorusGeometry(0.14, 0.008, 16, 32);
@@ -4537,7 +4640,7 @@
     chips.push({ label: 'CUSTO', val: costVal, type: 'cost', icon: 'ph-fire' });
 
     // B. DURAÇÃO (Separada estritamente de Cooldown)
-    const durMatch = fullText.match(/(?:Dura(?:ção)?:?\s*)([0-9]+\s*turnos?|[^\.,;\)]+)/i);
+    const durMatch = fullText.match(/\bDura(?:ção)?(?::\s*|\s+(?=\d))([0-9]+\s*turnos?|[^\.,;\)]+)/i);
     if (durMatch) {
       let durVal = durMatch[1].trim();
       if (!/cooldown/i.test(durVal)) {
@@ -4869,21 +4972,25 @@
         return;
       }
 
-      state.selectedFaculty = state.selectedFaculty || 'Todas';
       const rawChoices = (ab.choices && ab.choices.length > 0)
         ? ab.choices
         : [{ name: ab.name, type: ab.type || 'Ativo', desc: ab.desc }];
 
-      let choices = rawChoices;
-      if (god.id === 'torre-relogio') {
-        if (state.selectedFaculty && state.selectedFaculty !== 'Todas') {
-          const filtered = rawChoices.filter(c => c.faculty === state.selectedFaculty);
-          if (filtered.length > 0) choices = filtered;
-        } else {
-          // No modo 'Todas', exibe as passivas universais da Torre (N1 a N7)
-          const passivas = rawChoices.filter(c => c.faculty === 'Passivas da Torre');
-          if (passivas.length > 0) choices = passivas;
-        }
+      const choices = divisionChoices(god, rawChoices);
+      if (!choices.length) {
+        const div = god.divisions.find(d => d.id === activeDivisionId(god));
+        container.innerHTML = `
+          <div class="tactical-no-acq-card">
+            <div class="no-acq-header">
+              <i class="ph ph-shield-check"></i>
+              <span>SEM PODER NESTE NÍVEL</span>
+            </div>
+            <p class="no-acq-desc">
+              <strong>${div ? div.name : ''}</strong> não concede poder no ${ab.key || 'nível ' + ab.level}. Escolha outro nível ou outra divisão no menu acima.
+            </p>
+          </div>
+        `;
+        return;
       }
 
       if (state.selectedChoiceIndex === undefined || state.selectedChoiceIndex >= choices.length) {
@@ -5015,9 +5122,7 @@
         pillBtn.type = 'button';
         pillBtn.setAttribute('data-choice-idx', idx.toString());
         pillBtn.setAttribute('aria-pressed', idx === state.selectedChoiceIndex ? 'true' : 'false');
-        const pillText = (god.id === 'torre-relogio' && choice.faculty && state.selectedFaculty === 'Todas')
-          ? `${choice.name} [${choice.faculty}]`
-          : choice.name;
+        const pillText = choice.name;
         pillBtn.innerHTML = `
           <span>${pillText}</span>
           <span class="choice-type-indicator">${(choice.type || 'Habilidade').toUpperCase()}</span>
@@ -5039,15 +5144,8 @@
           ? ab.choices
           : [{ name: ab.name, type: ab.type || 'Ativo', desc: ab.desc }];
 
-        if (god.id === 'torre-relogio') {
-          if (state.selectedFaculty && state.selectedFaculty !== 'Todas') {
-            const filtered = choices.filter(c => c.faculty === state.selectedFaculty);
-            if (filtered.length > 0) choices = filtered;
-          } else {
-            const passivas = choices.filter(c => c.faculty === 'Passivas da Torre');
-            if (passivas.length > 0) choices = passivas;
-          }
-        }
+        choices = divisionChoices(god, choices);
+        if (!choices.length) return;
 
         const lvlLabel = typeof ab.level === 'number' ? `NÍVEL ${ab.level}` : ab.name.toUpperCase();
 
@@ -5465,8 +5563,9 @@
       if (state.selectedLevel !== undefined && state.selectedLevel !== null) {
         params.set('level', state.selectedLevel);
       }
-      if (state.selectedGodId === 'torre-relogio' && state.selectedFaculty) {
-        params.set('faculty', state.selectedFaculty);
+      const syncGod = state.divinities.find(d => d.id === state.selectedGodId);
+      if (hasDivisions(syncGod)) {
+        params.set('faculty', activeDivisionId(syncGod));
       } else {
         params.delete('faculty');
       }
@@ -5476,15 +5575,7 @@
         const ab = god.abilities.find(a => isLevelMatch(a, state.selectedLevel)) || god.abilities[0];
         if (ab) {
           let choices = (ab.choices && ab.choices.length > 0) ? ab.choices : [{ name: ab.name }];
-          if (god.id === 'torre-relogio') {
-            if (state.selectedFaculty && state.selectedFaculty !== 'Todas') {
-              const filtered = choices.filter(c => c.faculty === state.selectedFaculty);
-              if (filtered.length > 0) choices = filtered;
-            } else {
-              const passivas = choices.filter(c => c.faculty === 'Passivas da Torre');
-              if (passivas.length > 0) choices = passivas;
-            }
-          }
+          choices = divisionChoices(god, choices);
           const currentChoice = choices[state.selectedChoiceIndex || 0] || choices[0];
           if (currentChoice && currentChoice.name) {
             params.set('power', currentChoice.name);
@@ -5547,13 +5638,13 @@
           const normPwr = normalizeQuery(powerParam);
           for (const ab of god.abilities) {
             let choices = (ab.choices && ab.choices.length > 0) ? ab.choices : [{ name: ab.name }];
-            const foundIdx = choices.findIndex(c => normalizeQuery(c.name) === normPwr || normalizeQuery(c.name).includes(normPwr));
-            if (foundIdx >= 0) {
+            if (facultyParam && hasDivisions(god)) choices = choices.filter(c => c.faculty === facultyParam);
+            const found = choices.find(c => normalizeQuery(c.name) === normPwr || normalizeQuery(c.name).includes(normPwr));
+            if (found) {
               state.selectedLevel = ab.level;
-              state.selectedChoiceIndex = foundIdx;
-              if (choices[foundIdx].faculty && choices[foundIdx].faculty !== 'Passivas da Torre') {
-                state.selectedFaculty = choices[foundIdx].faculty;
-              }
+              if (found.faculty) state.selectedFaculty = found.faculty;
+              state.selectedChoiceIndex = divisionChoices(god, ab.choices || []).indexOf(found);
+              if (state.selectedChoiceIndex < 0) state.selectedChoiceIndex = 0;
               break;
             }
           }
@@ -5707,7 +5798,7 @@
               thumb: god.thumbnail || god.image || 'assets/custodio.webp',
               level: lvlNum,
               choiceIndex: choiceIdx,
-              faculty: choice.faculty || (god.id === 'torre-relogio' ? 'Todas' : null),
+              faculty: choice.faculty || null,
               levelLabel: lvlLabel,
               powerName: cName,
               snippet: snippet,
@@ -5775,7 +5866,7 @@
     state.selectedChoiceIndex = res.choiceIndex !== undefined ? res.choiceIndex : 0;
     state.selectedVariantIndex = res.variantIndex !== undefined ? res.variantIndex : 0;
 
-    if (res.faculty && res.godId === 'torre-relogio') {
+    if (res.faculty) {
       state.selectedFaculty = res.faculty;
     }
 
@@ -6755,12 +6846,9 @@
       const ability = (god.abilities && god.abilities.find(a => isLevelMatch(a, state.selectedLevel))) || (god.abilities && god.abilities[0]);
       let choices = (ability && ability.choices && ability.choices.length > 0) ? ability.choices : [{ name: ability ? ability.name : 'Poder', desc: ability ? ability.desc : '' }];
 
-      if (god.id === 'torre-relogio' && state.selectedFaculty && state.selectedFaculty !== 'Todas') {
-        const filtered = choices.filter(c => c.faculty === state.selectedFaculty);
-        if (filtered.length > 0) choices = filtered;
-      }
-
+      choices = divisionChoices(god, choices);
       const activeChoice = choices[state.selectedChoiceIndex || 0] || choices[0];
+      if (!activeChoice) return;
       const parsed = parseTacticalAbility(activeChoice, ability, god);
 
       let variantText = '';
@@ -6773,7 +6861,7 @@
       currentUrl.searchParams.set('god', god.id);
       currentUrl.searchParams.set('level', state.selectedLevel);
       if (activeChoice.name) currentUrl.searchParams.set('power', activeChoice.name);
-      if (god.id === 'torre-relogio' && state.selectedFaculty) currentUrl.searchParams.set('faculty', state.selectedFaculty);
+      if (hasDivisions(god)) currentUrl.searchParams.set('faculty', activeDivisionId(god));
 
       const characterData = [
         '==================================================',

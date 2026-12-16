@@ -528,8 +528,8 @@ Ataque</div>
       categoryId: "combate",
       title: "Elementos de batalha: como calcular dano",
       subtitle: "Combate clássico, combate composto com poderes ativos e o cálculo do crítico",
-      aliases: ["dano", "fórmula", "formula", "atk - def", "dano sofrido", "dano real", "composto", "clássico", "classico", "crítico", "critico", "base atk", "base def", "base hp", "bônus de dano"],
-      summary: "Clássico: ATK − DEF = dano sofrido. Composto: (NÍVEL + [ATK × 1], [DEF × 0,6] ou [HP × 0,4]) × CRÍTICO + BÔNUS DE DANO = DANO REAL.",
+      aliases: ["dano", "fórmula", "formula", "atk - def", "dano sofrido", "dano real", "composto", "clássico", "classico", "crítico", "critico", "base atk", "base def", "base hp", "bônus de dano", "bônus de dano crítico", "bonus de dano critico", "1,critico", "multiplicador"],
+      summary: "Clássico: ATK − DEF = dano sofrido. Composto: (NÍVEL + [ATK × 1], [DEF × 0,6] ou [HP × 0,4]) × (1,CRÍTICO + BÔNUS DE DANO CRÍTICO) = DANO FINAL.",
       source: "Regras & Sistemas 2026 — Elementos de Batalha",
       contentHtml: `
         <p>Antes de qualquer coisa, saiba que para causar dano você primeiro precisa ganhar a disputa na rolagem de dados da ação. Se os sucessos da sua ação ofensiva forem maiores que os sucessos da ação defensiva do inimigo, a sua ação acertou o alvo.</p>
@@ -547,17 +547,18 @@ Ataque</div>
         <p>Quando um poder não especificar o status principal a ser considerado no cálculo do seu dano, ele <strong>sempre</strong> terá como base o valor de ataque (ATK) do personagem.</p>
         <p>Pensando no nivelamento de combate, aqui embaixo estão as fórmulas para calcular o dano dos poderes de acordo com o tipo de status:</p>
         <ul>
-          <li><strong>Base ATK:</strong> <code>(NÍVEL + [ATK × 1]) × CRÍTICO + BÔNUS DE DANO = DANO REAL</code></li>
-          <li><strong>Base DEF:</strong> <code>(NÍVEL + [DEF × 0,6]) × CRÍTICO + BÔNUS DE DANO = DANO REAL</code></li>
-          <li><strong>Base HP:</strong> <code>(NÍVEL + [HP × 0,4]) × CRÍTICO + BÔNUS DE DANO = DANO REAL</code></li>
+          <li><strong>Base ATK:</strong> <code>(NÍVEL + [ATK × 1]) × (1,CRÍTICO + BÔNUS DE DANO CRÍTICO) = DANO FINAL</code></li>
+          <li><strong>Base DEF:</strong> <code>(NÍVEL + [DEF × 0,6]) × (1,CRÍTICO + BÔNUS DE DANO CRÍTICO) = DANO FINAL</code></li>
+          <li><strong>Base HP:</strong> <code>(NÍVEL + [HP × 0,4]) × (1,CRÍTICO + BÔNUS DE DANO CRÍTICO) = DANO FINAL</code></li>
         </ul>
+        <p><strong>1,CRÍTICO</strong> é o número 1 seguido dos sucessos do dado crítico depois da vírgula: 3 sucessos viram <strong>×1,3</strong>; 10 sucessos viram <strong>×2,0</strong>.</p>
 
         <h3>Exemplo usando ATK</h3>
-        <p>Imagine que um personagem ganha a disputa de dados e o ataque acerta o alvo. Ele está no <strong>nível 7</strong>, tem <strong>100 de ATK</strong> e, ao rolar dados <strong>para crítico</strong>, obtém <strong>3 sucessos</strong>. Ele não está sob efeito de nenhum poder que melhore o dano final.</p>
-        <p>A fórmula dessa ação será: (NÍVEL + [ATK × 1]) × CRÍTICO + BÔNUS DE DANO = DANO REAL</p>
-        <div class="talamasca-code-terminal">(7 + [100 × 1]) × 3 + 0 = ???
-(7 + 100) × 3 = ???
-107 × 3 = 321</div>
+        <p>Imagine que um personagem ganha a disputa de dados e o ataque acerta o alvo. Ele está no <strong>nível 7</strong>, tem <strong>1000 de ATK</strong> e, ao rolar dados <strong>para crítico</strong>, obtém <strong>3 sucessos</strong>. Ele não está sob efeito de nenhum poder que melhore o dano final.</p>
+        <p>A fórmula dessa ação será: (NÍVEL + [ATK × 1]) × (1,CRÍTICO + BÔNUS DE DANO CRÍTICO) = DANO FINAL</p>
+        <div class="talamasca-code-terminal">(7 + [1000 × 1]) × (1,3 + 0) = ???
+(7 + 1000) × 1,3 = ???
+1007 × 1,3 = 1.309</div>
         <p>Seguindo ainda esse exemplo, a diferença entre esse valor e os pontos de DEF do oponente será a quantidade de HP que ele vai perder.</p>
 
         <h3>Calculando o crítico</h3>
@@ -567,6 +568,15 @@ Ataque</div>
           <li>Para cada 10% de pontos de <em>dano crítico</em>, será possível somar <strong>+1 dado</strong> nessa rolagem (não tem limite).</li>
         </ul>
         <p>Os <strong>sucessos dessa ação</strong> vão compor a fórmula de dano final da ação ofensiva, usando as fórmulas corretas de acordo com o tipo de status principal que o seu poder usa como base. Isso sempre vai estar especificado no final do seu poder, na parte em negrito; caso não esteja especificado, use a fórmula de ATK.</p>
+        <p><strong>Dica:</strong> se você tiver <strong>100% de taxa crítica ou mais</strong>, não precisa rolar os dados: terá sempre um número de sucessos igual ao seu dano crítico. Por exemplo, <strong>100% de DANO CRIT equivale a 10 sucessos</strong> no dado crítico.</p>
+
+        <h3>Bônus de dano crítico</h3>
+        <p>Em cenários mais raros, o bônus de dano crítico pode aparecer como buff ou atributo base. Ele é uma amplificação de dano crítico garantida: <strong>cada bônus de dano crítico equivale a +1 sucesso</strong> na rolagem do dado crítico e, portanto, representa <strong>+0,1</strong> no multiplicador da fórmula de dano composto.</p>
+        <h3>Exemplo usando ATK e +7 de bônus de dano crítico</h3>
+        <p>O personagem está no <strong>nível 7</strong>, tem <strong>1000 de ATK</strong>, obtém <strong>3 sucessos</strong> no dado crítico e tem <strong>+7 de bônus de dano crítico</strong>.</p>
+        <div class="talamasca-code-terminal">(7 + [1000 × 1]) × (1,3 + 0,7) = ???
+(7 + 1000) × 2 = ???
+1007 × 2 = 2.014</div>
       `
     },
     {
@@ -657,7 +667,7 @@ Ataque</div>
               <tr><td><strong>DEF adicional</strong></td><td>Quando você tem o seu estado físico alterado a ponto de ser mais capaz de suportar danos, independentemente do seu teor.<br><em>Exemplo:</em> armadura, escudo e manto elementar.</td><td>+10 de DEF</td></tr>
               <tr><td><strong>TAXA CRIT. adicional</strong></td><td>Aumenta a chance de um surto de explosão física/mágica para uma determinada habilidade, podendo atingir uma área maior ou sendo ainda mais letal que naturalmente.<br><em>Exemplo:</em> aumento da sorte, perícias, proficiência.</td><td>+10% de TAXA CRIT.</td></tr>
               <tr><td><strong>DANO CRIT. adicional</strong></td><td>Aumenta o dano de um surto de explosão física/mágica para uma determinada habilidade, podendo atingir uma área maior ou sendo ainda mais letal que naturalmente.<br><em>Exemplo:</em> aumento da sorte, perícias, proficiência.</td><td>+10% de DANO CRIT.</td></tr>
-              <tr><td><strong>Dano real adicional</strong></td><td>É quando um poder, artefato ou cone consegue gerar mudança do dano final causado. De todos, é o mais raro de existir (<strong>entra no final da fórmula de dano composto</strong>).<br><em>Exemplo:</em> explosão, amplificação, acerto garantido, etc.</td><td>+1 Bônus de Dano</td></tr>
+              <tr><td><strong>Dano final adicional [Pré MD]</strong></td><td>É quando um poder, artefato ou cone consegue gerar mudança do dano final causado. De todos, é o mais raro de existir (<strong>entra no final da fórmula de dano composto</strong>).<br><em>Exemplo:</em> explosão, amplificação, acerto garantido, etc.</td><td>+5% Bônus de Dano Final</td></tr>
               <tr><td><strong>Sucesso adicional</strong></td><td>Quando algo afeta a essência da sua ação, ou ainda as leis celestiais e a física do ambiente ou de uma determinada ação.<br><em>Exemplo:</em> magia do caos, manipulação da probabilidade, controle do tempo.</td><td>+1 Sucesso nas ações (não vale para crítico)<br>ou<br>+1 no resultado final da rolagem de 1 dado</td></tr>
             </tbody>
           </table>
@@ -691,7 +701,7 @@ Ataque</div>
               <tr><td><strong>Redução DEF</strong></td><td>Reduz o potencial de uma determinada ação cuja classe use DEF para causar dano.<br><em>Exemplo:</em> redução de resistência.</td><td>−10 de DEF</td></tr>
               <tr><td><strong>Redução TAXA CRIT.</strong></td><td>Reduz a chance presumível de um surto de explosão física/mágica para uma determinada habilidade, podendo atingir uma área maior ou sendo ainda mais letal que naturalmente.<br><em>Exemplo:</em> redução de sorte.</td><td>−10% de TAXA CRIT.</td></tr>
               <tr><td><strong>Redução DANO CRIT.</strong></td><td>Reduz o dano presumível de um surto de explosão física/mágica para uma determinada habilidade, podendo atingir uma área maior ou sendo ainda mais letal que naturalmente.<br><em>Exemplo:</em> redução de sorte.</td><td>−10% de DANO CRIT.</td></tr>
-              <tr><td><strong>Redução de dano real</strong></td><td>É quando um poder, artefato ou cone consegue reduzir a mudança do dano final causado. De todos, é o mais raro de existir (<strong>entra no final da fórmula de dano composto</strong>).<br><em>Exemplo:</em> manipulação do destino.</td><td>−1 Bônus de Dano</td></tr>
+              <tr><td><strong>Redução de dano final</strong></td><td>É quando um poder, artefato ou cone consegue reduzir a mudança do dano final causado. De todos, é o mais raro de existir (<strong>entra no final da fórmula de dano composto</strong>).<br><em>Exemplo:</em> manipulação do destino.</td><td>−5% Dano Final</td></tr>
             </tbody>
           </table>
         </div>
@@ -945,7 +955,7 @@ Ataque</div>
               <tr><td rowspan="2"><strong>Atributo base</strong> (ATK, DEF e HP)</td><td>+10 ATK; +10 DEF; +30 HP</td><td>1 atributo</td></tr>
               <tr><td>+10% ATK; +10% DEF; +10% HP</td><td>3 atributos ou 1 atributo especial</td></tr>
               <tr><td><strong>Redução de atributos base</strong></td><td>−10 ATK; −10 DEF; −30 HP</td><td>1 atributo<br><em>Limite: é possível deixar o alvo com até a metade do atributo original.</em></td></tr>
-              <tr><td><strong>Bônus de dano</strong></td><td>+1 de bônus de dano</td><td>1 atributo especial<br><em>Limite: +30 de bônus de dano.</em></td></tr>
+              <tr><td><strong>Bônus de dano crítico</strong></td><td>+1 de bônus de dano crítico</td><td>3 atributos ou 1 atributo especial<br><em>Limite: +60 de bônus de dano crítico.</em></td></tr>
               <tr><td rowspan="2"><strong>Velocidade (SPD)</strong></td><td>+3 SPD<br><small>OBS: quando em missões vermelhas ou da trama, será dobrado.</small></td><td>1 atributo</td></tr>
               <tr><td>+10% SPD</td><td>3 atributos ou 1 atributo especial</td></tr>
               <tr><td rowspan="2"><strong>Mana TOTAL</strong></td><td>+20 de mana TOTAL</td><td>1 atributo<br><em>Limite: +200 de mana TOTAL.</em></td></tr>
@@ -964,7 +974,8 @@ Ataque</div>
               <tr><td><strong>Eficiência de escudo</strong></td><td>5% de eficiência de escudo<br><small>OBS: aplica-se a poderes de escudo já existentes.</small></td><td>2 atributos<br><em>Limite: +100% de eficiência de escudo.</em></td></tr>
               <tr><td><strong>Defesa absoluta</strong></td><td>Defende 1x qualquer ataque</td><td>6 atributos ou 2 especiais<br><em>Limite: 2 defesas absolutas.</em></td></tr>
               <tr><td><strong>Redução de dano</strong> (RD)</td><td>5% RD</td><td>3 atributos ou 1 atributo especial<br><em>Limite: 70% RD.</em></td></tr>
-              <tr><td><strong>Redução de dano verdadeiro</strong></td><td>−1 bônus de dano</td><td>1 atributo especial<br><em>Limite: −20 bônus de dano.</em></td></tr>
+              <tr><td><strong>Bônus de dano final</strong> [Pré MD]</td><td>+5% de bônus de dano final</td><td>2 atributos especiais<br><em>Limite: +80% de bônus de dano final.</em></td></tr>
+              <tr><td><strong>Redução de dano final</strong></td><td>−5% de redução de dano final</td><td>2 atributos especiais<br><em>Limite: −30% de redução de dano final.</em></td></tr>
               <tr><td><strong>Multiplicador de DOT</strong></td><td>2% DOT, baseado em ATK ou DEF; 1% DOT, baseado em HP</td><td>1 atributo<br><em>Limite: 20% se ATK ou DEF; 10% se HP.</em></td></tr>
               <tr><td><strong>Eficiência de DOT</strong></td><td>+1% DOT</td><td>1 atributo especial<br><em>Limite: 20% se ATK ou DEF; 10% se HP.</em></td></tr>
               <tr><td><strong>Dano total de DOT</strong></td><td>+5% de dano final em DOT</td><td>1 atributo especial<br><em>Limite: 75% final em DOT.</em></td></tr>
@@ -981,7 +992,8 @@ Ataque</div>
               <tr><td><strong>Transferência de atributos</strong> [pet e invocação]</td><td>10% dos atributos totais</td><td>3 atributos ou 1 atributo especial<br><em>Limite: 100% dos atributos.</em></td></tr>
               <tr><td><strong>Aumento de individualidades</strong></td><td>+1 individualidade por nível</td><td>4 atributos especiais<br><em>Limite: +3 individualidades por nível.</em></td></tr>
               <tr><td><strong>Dobro de poderes</strong></td><td>Dobrar o poder interpretativo e o bônus da sua lista de individualidades/magias</td><td>4 atributos especiais<br><em>Limite: x2 power.</em></td></tr>
-              <tr><td><strong>Aumentar o inventário</strong></td><td>+1 slot de bênção<br><small>OBS: bênção, arma ou pet.</small></td><td>3 Perfeitos<br><em>Limite: até +2 slots.</em></td></tr>
+              <tr><td><strong>Reciclagem de slot</strong></td><td>Usar 1x categoria de slot para outra finalidade<br><small>Exemplo: slot de arma para bênção.</small></td><td>4 atributos especiais<br><em>Limite: apenas os slots de origem da categoria; não se aplica a slots obtidos em premiações nem a infernos.</em></td></tr>
+              <tr><td><strong>Aumentar o inventário</strong></td><td>+1 slot de bênção<br><small>OBS: bênção, arma ou pet.</small></td><td>3 Perfeitos<br><em>Limite: até +2 slots de categoria [bênção, arma ou pet]. Infernos não entram nessa contagem.</em></td></tr>
               <tr><td rowspan="2"><strong>Bônus de condição</strong></td><td>+1 atributo básico a cada 3x perdidos/causados/ganhos<br>+1 atributo básico a cada 5x perdidos/causados/ganhos</td><td>6 atributos<br>12 atributos</td></tr>
               <tr><td>+1 atributo especial a cada 3x perdidos/causados/ganhos<br>+1 atributo especial a cada 5x perdidos/causados/ganhos</td><td>6 atributos + 2 especiais<br>12 atributos + 4 especiais</td></tr>
               <tr><td><strong>Multiplicador de dano</strong></td><td>+0,1 de ATK/DEF/HP<br><small>OBS: será tratado como um poder novo, não podendo ser combinado com outro. Na primeira vez que for adicionado a uma bênção, consome 1 Perfeito; não é preciso um novo para aumentar o atributo.</small></td><td>+2 especiais<br><em>Limite: até +1,5.</em><br><em>Travado: apenas por meio da campanha principal.</em></td></tr>
@@ -1492,7 +1504,7 @@ Ataque</div>
       question: "Quais são as fórmulas de dano?",
       category: "Combate",
       docId: "calculo-de-dano",
-      answer: "Combate clássico: ATK − DEF = dano sofrido. Com poderes ativos: (NÍVEL + [ATK × 1]) × CRÍTICO + BÔNUS DE DANO; base DEF usa [DEF × 0,6]; base HP usa [HP × 0,4]. Se o poder não disser a base, use ATK."
+      answer: "Combate clássico: ATK − DEF = dano sofrido. Com poderes ativos: (NÍVEL + [ATK × 1]) × (1,CRÍTICO + BÔNUS DE DANO CRÍTICO); 3 sucessos no crítico = ×1,3; base DEF usa [DEF × 0,6]; base HP usa [HP × 0,4]. Se o poder não disser a base, use ATK."
     },
     {
       id: "faq-rolagem",

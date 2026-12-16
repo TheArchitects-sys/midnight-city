@@ -2167,9 +2167,10 @@ window.closeDossierModal = function() {
 // ── 10. CHARACTER BUILDER (PADRÃO CENTRAL DA ÉGIDE & MACRO-CLASSES) ──
 const CANONICAL_FILIACOES = [
   { id: 'nenhum', name: 'Nenhum / Independente (Mortal)', classes: ['all', 'destruicao', 'destino', 'morte', 'sonho', 'desespero', 'desejo', 'delirio'], hasEncruzilhada: false },
-  { id: 'santa-igreja', name: 'Santa Igreja (Assembleia do 8º Sacramento)', classes: ['destruicao', 'destino'], hasEncruzilhada: false },
-  { id: 'torre-relogio', name: 'Torre do Relógio (Magos da Torre)', classes: ['destino', 'sonho'], hasEncruzilhada: true },
+  { id: 'santa-igreja', name: 'Santa Igreja (Cavalaria, Executores, Assembleia, Espada Cruciforme)', classes: ['destruicao', 'destino', 'desejo', 'sonho', 'desespero'], hasEncruzilhada: false },
+  { id: 'torre-relogio', name: 'Torre do Relógio (Magos da Torre)', classes: ['destruicao', 'destino', 'morte', 'sonho', 'desespero', 'desejo', 'delirio'], hasEncruzilhada: true },
   { id: 'vampiros', name: 'Vampiros (Linhagem Sobrenatural)', classes: ['desejo', 'morte'], hasEncruzilhada: false },
+  { id: 'lycans', name: 'Lycans (Garou)', classes: ['destino', 'desejo', 'sonho'], hasEncruzilhada: false },
   { id: 'zeus', name: 'Zeus / Júpiter', classes: ['destruicao', 'sonho'], hasEncruzilhada: false },
   { id: 'poseidon', name: 'Poseidon / Netuno', classes: ['destino', 'delirio'], hasEncruzilhada: false },
   { id: 'hades', name: 'Hades / Plutão', classes: ['morte', 'desespero'], hasEncruzilhada: false },
@@ -2181,6 +2182,7 @@ const CANONICAL_FILIACOES = [
   { id: 'afrodite', name: 'Afrodite / Vênus', classes: ['desejo', 'destruicao'], hasEncruzilhada: false },
   { id: 'apolo', name: 'Apolo / Phoebus', classes: ['destino', 'desejo', 'sonho'], hasEncruzilhada: false },
   { id: 'ares', name: 'Ares / Marte', classes: ['destruicao', 'desespero'], hasEncruzilhada: false },
+  { id: 'artemis', name: 'Ártemis / Diana', classes: ['destruicao', 'delirio'], hasEncruzilhada: false },
   { id: 'atena', name: 'Atena / Minerva', classes: ['destino', 'sonho'], hasEncruzilhada: false },
   { id: 'dionisio', name: 'Dionísio / Baco', classes: ['desespero', 'desejo'], hasEncruzilhada: false },
   { id: 'hefesto', name: 'Hefesto / Vulcano', classes: ['destino', 'desespero'], hasEncruzilhada: false },
@@ -2205,7 +2207,13 @@ const CANONICAL_AFILIACOES = [
   { id: 'nenhuma', name: 'Nenhuma / Independente', classes: ['all', 'destruicao', 'destino', 'morte', 'sonho', 'desespero', 'desejo', 'delirio'], requiresEncruzilhada: false },
   { id: 'cacadoras-artemis', name: 'Caçadoras de Ártemis', classes: ['all', 'destruicao', 'delirio', 'sonho'], requiresEncruzilhada: false },
   { id: 'ordem-merlin', name: 'A Ordem de Merlin (Merlinianos)', classes: ['all', 'desespero', 'sonho'], requiresEncruzilhada: true },
-  { id: 'congregacao-bruxas', name: 'Congregação das Bruxas (Dark Coven)', classes: ['all', 'morte', 'desespero'], requiresEncruzilhada: true }
+  { id: 'congregacao-bruxas', name: 'Congregação das Bruxas (Dark Coven)', classes: ['all', 'morte', 'desespero'], requiresEncruzilhada: true },
+  { id: 'aes-sedai', name: 'Aes Sedai (Torre Branca)', classes: ['all', 'sonho', 'destino'], requiresEncruzilhada: true },
+  { id: 'guardioes', name: 'Guardiões (Gaidin)', classes: ['all'], requiresEncruzilhada: false },
+  // concedidas só pela trama principal: aparecem, mas não podem ser escolhidas na inscrição
+  { id: 'taveren', name: "Ta'veren", classes: ['all'], requiresEncruzilhada: false, mainPlotOnly: true },
+  { id: 'legio-fulminata', name: 'Legio Fulminata', classes: ['all'], requiresEncruzilhada: false, mainPlotOnly: true }
+  // Empyrean fica fora: só quem concluiu o evento O Legado de Navarre
 ];
 
 const MACRO_CLASS_NAMES = {
@@ -2252,6 +2260,8 @@ function initCharacterBuilder() {
   }
 
   // Initial population of select options
+  const allPill = document.querySelector('#macro-class-pills [data-macro="all"]');
+  if (allPill) allPill.textContent = `TODAS (${CANONICAL_FILIACOES.length - 1})`;
   populateFiliacaoAndAfiliacao('all');
 
   const inputs = form.querySelectorAll('input, select, textarea');
@@ -2288,18 +2298,19 @@ function updateAfiliacoesForSelectedFiliacao() {
   });
 
   afiliacaoSelect.innerHTML = eligibleAfiliacoes.map(item => {
+    if (item.mainPlotOnly) return `<option value="${item.id}" disabled>${item.name} (concedida só na trama principal)</option>`;
     const note = item.requiresEncruzilhada ? ' [Magia / Encruzilhada]' : '';
     return `<option value="${item.id}">${item.name}${note}</option>`;
   }).join('');
 
-  if (eligibleAfiliacoes.some(i => i.id === currentAfiliacaoVal)) {
+  if (eligibleAfiliacoes.some(i => i.id === currentAfiliacaoVal && !i.mainPlotOnly)) {
     afiliacaoSelect.value = currentAfiliacaoVal;
   } else {
     afiliacaoSelect.value = 'nenhuma';
   }
 
   if (afiliacaoCountEl) {
-    afiliacaoCountEl.textContent = `${eligibleAfiliacoes.length} disponíveis`;
+    afiliacaoCountEl.textContent = `${eligibleAfiliacoes.filter(i => !i.mainPlotOnly).length} disponíveis`;
   }
 }
 
@@ -3549,7 +3560,7 @@ const DIVINITIES_DATA = [
         poderes: [
           { nome: "Tempestade de Areia Cortante I", tipo: "Ativo", continuidade: "I", descricao: "Gera redemoinhos de areia abrasiva que rasgam os olhos e a armadura do oponente." },
           { nome: "Ferrão de Escorpião do Deserto", tipo: "Ativo", continuidade: null, descricao: "Injeta toxina abrasiva que ferve o sangue do alvo causando dor incapacitante." },
-          { nome: "Fome de Conquista", tipo: "Passivo", continuidade: null, descricao: "Ganha bônus de dano cumulativo a cada golpe desferido contra alvos de maior patente." }
+          { nome: "Fome de Conquista", tipo: "Passivo", continuidade: null, descricao: "Ganha bônus de dano crítico cumulativo a cada golpe desferido contra alvos de maior patente." }
         ]
       },
       {

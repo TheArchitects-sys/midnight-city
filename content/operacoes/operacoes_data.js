@@ -1006,13 +1006,13 @@ Personalize sua varinha escolhendo um elemento de cada lista (efeito puramente i
       nature: "Arma e Equipamento",
       summary: "Pistolas gêmeas de Deimos que combinam velocidade, dano crítico e bônus como segunda arma.",
       interpretive: `Batizadas em homenagem ao Pânico (Deimos), estas pistolas gêmeas de grosso calibre são a personificação absoluta do caos e da velocidade tática no campo de batalha. Diferente das armas modernas de metal polido, as Panic's Guns possuem um aspecto ancestral e opressivo. Uma é forjada em ferro fundido negro e a outra em bronze severamente envelhecido, ambas com canos ranhurados e adornos entalhados que lembram sutilmente rostos distorcidos em agonia. O peso e o balanceamento são milimétricos, permitindo que elas fluam nas mãos do semideus como extensões naturais de seu corpo, perfeitas para saques relâmpagos. Ao ativar o modo explosivo, o tambor de ambas gira com um zumbido estridente de engrenagens aceleradas. As balas convencionais são banhadas em poder bélico puro, transformando-se em projéteis de energia destrutiva. Quando usadas em sincronia com sua lâmina irmã, elas criam uma tempestade rítmica e ensurdecedora que dita o fim inevitável de quem ousar cruzar o seu caminho.`,
-      r1Effect: `Concede +12 SPD e 20 ATK. Custa: 30 de mana para ativar o modo explosivo, obtendo +10% de Dano Crítico ao portador. Caso seja utilizada como segunda arma, fornece +1 bônus de Dano e mantém o bônus de SPD na primeira arma.`,
+      r1Effect: `Concede +12 SPD e 20 ATK. Custa: 30 de mana para ativar o modo explosivo, obtendo +10% de Dano Crítico ao portador. Caso seja utilizada como segunda arma, fornece +1 bônus de Dano Crítico e mantém o bônus de SPD na primeira arma.`,
       refinements: {
         R1: "Efeito base integral ativo.",
-        R2: "18 de SPD, 30 ATK, +10% DANO CRIT, +1 Bônus de Dano.",
-        R3: "24 de SPD, 40 ATK, +20% DANO CRIT, +2 Bônus de Dano.",
-        R4: "27 de SPD, 50 ATK, +20% DANO CRIT, +2 Bônus de Dano.",
-        R5: "30 de SPD, 60 ATK, +50% DANO CRIT, +3 Bônus de Dano."
+        R2: "18 de SPD, 30 ATK, +10% DANO CRIT, +1 Bônus de Dano Crítico.",
+        R3: "24 de SPD, 40 ATK, +20% DANO CRIT, +2 Bônus de Dano Crítico.",
+        R4: "27 de SPD, 50 ATK, +20% DANO CRIT, +2 Bônus de Dano Crítico.",
+        R5: "30 de SPD, 60 ATK, +50% DANO CRIT, +3 Bônus de Dano Crítico."
       }
     },
     "baluarte-pallas": {
@@ -1217,15 +1217,15 @@ Personalize sua varinha escolhendo um elemento de cada lista (efeito puramente i
       bannerId: "amor-esta-no-ar",
       nature: "Arma e Equipamento",
       classe: "Sonho",
-      summary: "Converte uma invocação vinculada em arma viva e amplia o teto de bônus de dano pela Ressonância da Alma.",
+      summary: "Converte uma invocação vinculada em arma viva e amplia o teto de bônus de dano crítico pela Ressonância da Alma.",
       interpretive: `Existe uma teoria antiga de que toda alma carrega dentro de si uma forma de combate, uma natureza belicosa que só se revela quando encontra alguém capaz de escutá-la em vez de apenas dominá-la. Alguns espíritos nascem para ser lâmina, outros para ser martelo, foice, rifle ou qualquer instrumento capaz de partir não apenas carne e osso, mas vontade, maldição, medo e destino. Durante eras, essa verdade foi tratada como tabu, porque transformar uma criatura viva em arma nunca foi uma questão de força bruta, mas de intimidade absoluta: é preciso tocar a essência de um ser, arrancar dela sua verdadeira forma e fazer com que ela aceite repousar na mão de outro sem perder o próprio nome. Os poucos que despertam essa bênção tornam-se capazes de realizar exatamente isso, convertendo um familiar sob seu vínculo em uma arma viva, consciente e faminta por batalha, cuja aparência é definida pela natureza da alma transformada. Um lobo pode tornar-se uma espada feroz de corte predatório, um corvo pode virar lâminas gêmeas, uma serpente pode se converter em um chicote segmentado, enquanto criaturas mais refinadas ou arcanas podem surgir como armas belíssimas, quase elegantes demais para a brutalidade que carregam. Quando a transformação acontece, o corpo físico da criatura é recolhido para dentro da arma, mas sua consciência permanece desperta, flutuando na mente de quem a empunha como uma presença constante, oferecendo instintos, alertas, conselhos, insultos ou prazer genuíno pela violência do confronto. Isso faz com que a arma nunca seja um objeto inerte: ela pensa, reage, sente o ritmo da luta e, quando existe vínculo real, antecipa junto do portador o melhor momento para atacar, defender ou rasgar uma abertura impossível. O verdadeiro fascínio dessa bênção, porém, está no fato de que ela não cria uma arma qualquer, e sim a forma mais sincera de um ser. Empunhar uma Death Scythe é literalmente segurar a alma de alguém pela empunhadura. É confiar tanto em uma criatura que ela aceita se tornar extensão do seu braço, e é desejar tanto a vitória que você aceita lutar lado a lado com uma vontade viva pulsando dentro do aço, do osso, da sombra, da música ou do cristal. Alguns dizem que, quando o vínculo é perfeito, o golpe não parece desferido por duas existências distintas, mas por uma única alma repartida entre quem ataca e quem corta.`,
-      r1Effect: `Concede +70 ATK e +1 surto de ação passivamente. Forma de Arma: Custo: 200 de mana. Duração: 6 turnos. Alvo: 1 invocação, pet, familiar ou criatura sob vínculo direto do usuário (caso seja filho de Psiquê, ele mesmo poderá se tornar a arma). O alvo torna-se arma viva dividindo ações e adicionando 10% de dois atributos da escolha do semideus. Cooldown: 4 turnos. Ressonância da Alma: Custo: 500 mana ou 100 Stacks de Alma. Integra todo o atributo bônus de dano do alvo transformado à arma, aumentando temporariamente o limite máximo de 30 para 35 bônus de dano.`,
+      r1Effect: `Concede +70 ATK e +1 surto de ação passivamente. Forma de Arma: Custo: 200 de mana. Duração: 6 turnos. Alvo: 1 invocação, pet, familiar ou criatura sob vínculo direto do usuário (caso seja filho de Psiquê, ele mesmo poderá se tornar a arma). O alvo torna-se arma viva dividindo ações e adicionando 10% de dois atributos da escolha do semideus. Cooldown: 4 turnos. Ressonância da Alma: Custo: 500 mana ou 100 Stacks de Alma. Integra todo o atributo bônus de dano crítico do alvo transformado à arma, aumentando temporariamente o limite máximo de 30 para 35 bônus de dano crítico.`,
       refinements: {
         R1: "Efeito base integral ativo.",
-        R2: "80 ATK e +1 surto de ação; 15% de dois atributos; Limite de 40 bônus de dano.",
-        R3: "90 ATK e +1 surto de ação; 20% de dois atributos; Limite de 45 bônus de dano.",
-        R4: "100 ATK e +1 surto de ação; 25% de dois atributos; Limite de 50 bônus de dano.",
-        R5: "120 ATK e +2 surtos de ação; 30% de três atributos; Limite de 60 bônus de dano."
+        R2: "80 ATK e +1 surto de ação; 15% de dois atributos; Limite de 40 bônus de dano crítico.",
+        R3: "90 ATK e +1 surto de ação; 20% de dois atributos; Limite de 45 bônus de dano crítico.",
+        R4: "100 ATK e +1 surto de ação; 25% de dois atributos; Limite de 50 bônus de dano crítico.",
+        R5: "120 ATK e +2 surtos de ação; 30% de três atributos; Limite de 60 bônus de dano crítico."
       }
     },
 

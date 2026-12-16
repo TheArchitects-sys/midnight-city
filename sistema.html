@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://*.goatcounter.com; worker-src 'self' blob:; frame-src https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Sistemas & Guias — Terminal da Égide | Midnight City RPG</title>
+  <title>Códex de Regras — Regras & Sistemas | Midnight City RPG</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
   <link rel="icon" type="image/x-icon" href="assets/brand/favicon.ico">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -28,10 +28,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cinzel:wght@700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-
-  <!-- Three.js 3D WebGL Engine (Procedural Mascot & Floating 3D Viewports) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
-
 
   <!-- GSAP Animation Library & ScrollTrigger CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
@@ -104,440 +100,98 @@
     </div>
   </div>
 
-  <main id="main-content" class="sistema-main">
 
-    <!-- ── HERO: TERMINAL DA ÉGIDE ── -->
-    <header class="sys-hero" id="sys-hero">
-      <div class="sys-hero-media" aria-hidden="true">
-        <picture>
-          <source srcset="assets/neotheon-premium/terminal-egide-1920.webp" media="(min-width: 1280px)" type="image/webp">
-          <source srcset="assets/neotheon-premium/terminal-egide-1280.webp" media="(min-width: 641px)" type="image/webp">
-          <source srcset="assets/neotheon-premium/terminal-egide-640.webp" type="image/webp">
-          <img src="assets/neotheon-premium/terminal-egide-fallback.jpg" alt="" class="sys-hero-img" fetchpriority="high">
-        </picture>
-        <div class="sys-hero-rays"></div>
-        <div class="sys-hero-crystal"></div>
-        <canvas class="sys-hero-dust" id="sys-hero-dust"></canvas>
-        <div class="sys-hero-vignette"></div>
-        <div class="sys-hero-grain"></div>
+  <main id="main-content" class="cx-page">
+
+    <div class="cx-bar">
+      <a class="cx-bar-title" href="#" data-jump="cx-topo"><span class="cx-seal" aria-hidden="true">✦</span><span>Códex de Regras</span></a>
+      <div class="cx-search" role="search">
+        <label class="cx-sr" for="cx-q">Buscar regra</label>
+        <input id="cx-q" type="search" placeholder="Buscar regra ou termo…" autocomplete="off" role="combobox" aria-controls="cx-results" aria-expanded="false" aria-autocomplete="list">
+        <kbd aria-hidden="true">/</kbd>
+        <div id="cx-results" class="cx-results" role="listbox" aria-label="Resultados da busca" hidden></div>
       </div>
+      <div class="cx-bar-actions">
+        <button id="cx-btn-toc" class="cx-ghost cx-only-narrow" type="button" aria-controls="cx-rail" aria-expanded="false">Índice</button>
+        <button id="cx-btn-ref" class="cx-ghost" type="button" aria-controls="cx-ref" aria-expanded="true">Ficha rápida</button>
+      </div>
+    </div>
 
-      <div class="sys-hero-inner">
-        <div class="sys-hero-copy">
-          <div class="sys-hero-kicker" data-hero-in>
-            <span>Terminal da Égide</span>
-            <span class="sys-hero-sep" aria-hidden="true">/</span>
-            <span>Edição 2026</span>
-          </div>
-          <h1 class="sys-hero-title">
-            <span class="sys-line"><span data-hero-line>Regras &amp; Sistemas</span></span>
-            <span class="sys-line"><span data-hero-line class="sys-gold">de Midnight City</span></span>
-          </h1>
-          <p class="sys-hero-lead" data-hero-in>
-            A bíblia do RPG, na íntegra: evolução, combate, bonificações, eventos, criação, missões fixas, fichas e mestiços. Busque uma regra pelo nome ou siga o guia de quem está chegando agora.
-          </p>
+    <div class="cx-layout" id="cx-topo">
+      <nav class="cx-rail" id="cx-rail" aria-label="Índice das regras">
+        <div class="cx-rail-head">
+          <span>Índice</span>
+          <button class="cx-ghost cx-only-narrow" type="button" data-cx-close>Fechar</button>
+        </div>
+        <ol class="cx-toc" id="cx-toc"></ol>
+      </nav>
 
-          <div class="sys-hero-controls" data-hero-in>
-          <!-- Barra de Busca Rápida Imediata (1ª Tela) -->
-          <div class="terminal-search-wrapper" role="search">
-            <label for="terminal-search-input" class="sr-only">Buscar nos guias e regras</label>
-            <div class="terminal-search-field">
-              <span class="terminal-search-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              </span>
-              <input 
-                type="text" 
-                id="terminal-search-input" 
-                class="terminal-search-input" 
-                placeholder="Busque um assunto: ficha, atributos, combate…"
-                aria-label="Buscar nos guias e regras do RPG"
-                autocomplete="off"
-                spellcheck="false"
-              >
-              <button id="terminal-search-clear" class="terminal-search-clear" aria-label="Limpar pesquisa" style="display: none;">✕</button>
+      <div class="cx-read">
+        <section class="cx-intro" aria-labelledby="cx-title">
+          <p class="cx-kicker">Terminal da Égide · Edição 2026 · <span data-cx-count>29</span> regras em uma página</p>
+          <h1 id="cx-title">Regras &amp; Sistemas</h1>
+          <p class="cx-lead">Todas as regras oficiais numa leitura só. Role a página, pesquise com <kbd>/</kbd> ou pule pelo índice. As fórmulas ficam sempre à mão na Ficha rápida.</p>
+          <div class="cx-start">
+            <div class="cx-start-head">
+              <h2>Primeira ficha</h2>
+              <span id="cx-start-progress">0 de 7</span>
             </div>
-          </div>
-
-          <!-- Alternador de Modos Único (Seção 5.1 e 14) -->
-          <div class="mode-switch-container" role="tablist" aria-label="Modo de Visualização">
-            <button id="mode-btn-novato" class="mode-switch-btn active" role="tab" aria-selected="true" aria-controls="novato-mode-view">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <span>Começar a jogar</span>
-            </button>
-            <button id="mode-btn-arquivo" class="mode-switch-btn" role="tab" aria-selected="false" aria-controls="archive-mode-view">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-              <span>Consultar regras</span>
-            </button>
-          </div>
-          </div>
-
-          <ul class="sys-hero-stats" data-hero-in aria-label="Resumo do acervo">
-            <li><strong>10</strong><span>seções</span></li>
-            <li><strong>29</strong><span>regras completas</span></li>
-            <li><strong>39</strong><span>páginas do PDF, na íntegra</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <a href="#egide-terminal" class="sys-hero-scroll" aria-label="Ir para o conteúdo">
-        <span>Entrar no terminal</span>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-      </a>
-    </header>
-
-    <!-- ==========================================================================
-         2. FIGURA 3D FLUTUANTE DA PRESENÇA APRISIONADA (COMPANION CONTEXTUAL)
-         Margem segura • Recolhível • Comentários contextuais e auxílio às regras (Seção 10)
-         ========================================================================== -->
-    <aside id="janitor-floating-dock" class="presence-floating-dock" aria-label="Auxiliar da Presença Aprisionada">
-      
-      <!-- Balão de Comentário Contextual -->
-      <div id="janitor-speech-bubble" class="presence-speech-bubble" role="region" aria-label="Comentário da Presença" style="display: none;">
-        <div class="presence-bubble-header">
-          <span class="presence-bubble-tag">ORIENTAÇÃO DA ÉGIDE</span>
-          <button id="presence-close-bubble-btn" class="presence-bubble-close" aria-label="Fechar comentário">✕</button>
-        </div>
-        <p id="janitor-bubble-title" class="presence-bubble-title">A Presença Aprisionada</p>
-        <div id="janitor-bubble-quote" class="presence-bubble-quote">
-          "Conte os sucessos primeiro."
-        </div>
-        <div id="janitor-bubble-note" class="presence-bubble-note">
-          Em Midnight City, toda ação de combate é uma tentativa resolvida por disputa de sucessos.
-        </div>
-        <div class="presence-pin-status" id="janitor-pin-status" title="Passe o cursor sobre este balão para fixá-lo na tela">
-          <span class="pin-hint-icon">
-            <svg class="w-3.5 h-3.5 inline text-[#f1d27a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </span>
-          <span class="pin-hint-text">Para fixar uma mensagem, passe o cursor sobre ela</span>
-        </div>
-        <div class="presence-bubble-controls">
-          <button id="janitor-prev-tip-btn" class="presence-cycle-btn" aria-label="Dica Anterior">← Anterior</button>
-          <span id="janitor-tip-counter" class="presence-cycle-indicator">1 / 6</span>
-          <button id="janitor-next-tip-btn" class="presence-cycle-btn" aria-label="Próxima Dica">Próxima →</button>
-        </div>
-      </div>
-
-      <!-- Palco 3D Flutuante com Three.js Canvas -->
-      <div class="presence-stage-wrap">
-        <div id="janitor-canvas-card" class="presence-canvas-card" title="Clique para abrir a Ajuda da Presença" tabindex="0" role="button" aria-label="Presença Aprisionada 3D - Clique para abrir Ajuda">
-          <canvas id="janitor-floating-canvas" class="presence-floating-canvas"></canvas>
-          <!-- Fallback Visual gracioso (Camadas Higgsfield Presença Orbe + Vassoura) quando WebGL falha ou está indisponível -->
-          <div id="presence-fallback-visual" class="presence-fallback-visual" style="display: none;" aria-hidden="true">
-            <div class="presence-layered">
-              <picture>
-                <source srcset="assets/neotheon-premium/presenca-orbe-256.webp" type="image/webp">
-                <img src="assets/neotheon-premium/presenca-orbe.webp" class="presence-orb" alt="" width="80" height="80" loading="lazy">
-              </picture>
-              <picture>
-                <source srcset="assets/neotheon-premium/presenca-vassoura-256.webp" type="image/webp">
-                <img src="assets/neotheon-premium/presenca-vassoura.webp" class="presence-broom" alt="" width="36" height="105" loading="lazy">
-              </picture>
-            </div>
-          </div>
-          <div class="presence-canvas-badge">PRESENÇA</div>
-        </div>
-
-        <!-- Botão Flutuante de Toggle / Minimizar -->
-        <button id="janitor-toggle-btn" class="presence-toggle-btn" aria-label="Mostrar ou ocultar a Presença" title="Recolher / Expandir Presença">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-          </svg>
-        </button>
-      </div>
-
-    </aside>
-
-    <!-- ==========================================================================
-         3. INTERFACE PRINCIPAL DO TERMINAL DE CONSULTA E APRENDIZADO
-         ========================================================================== -->
-    <section id="egide-terminal" class="egide-terminal" aria-label="Terminal de Arquivos e Regras">
-      <div class="terminal-shell">
-
-        <!-- Fallback Acessível para JavaScript Desativado -->
-        <noscript>
-          <div class="doc-callout warning" style="margin-bottom: 1.5rem;">
-            <strong>AVISO DO TERMINAL:</strong> O interpretador JavaScript está desativado no seu navegador. O acervo completo de regras permanece acessível através dos canais oficiais da Égide de Avalon.
-          </div>
-        </noscript>
-
-        <!-- Painel de Resultados de Busca (Lexical Rápida com Trechos) -->
-        <section id="terminal-search-results" class="terminal-search-results-panel" style="display: none;" aria-live="polite">
-          <div class="search-results-header">
-            <span id="search-results-count">0 resultados</span>
-            <span class="text-xs text-[#d4af37]">RESULTADOS DA BUSCA</span>
-          </div>
-          <div id="search-results-list" class="search-results-list">
-            <!-- Resultados injetados via JS -->
-          </div>
-          <div id="search-pagination-wrap" class="search-pagination-wrap" style="display: none;">
-            <button id="search-show-more-btn" class="btn-secondary-gold px-4 py-2 rounded text-xs font-semibold">
-              Mostrar mais resultados
-            </button>
+            <ol class="cx-checklist" id="cx-checklist"></ol>
           </div>
         </section>
-
-        <!-- ── SEÇÃO 1: MODO COMEÇAR A JOGAR (GUIA DO RECRUTA) ── -->
-        <section id="novato-mode-view" class="novato-mode-view" role="tabpanel" aria-labelledby="mode-btn-novato">
-          
-          <!-- Banner Editorial de Abertura com Projeção de Microfilme (Seção 6) -->
-          <div class="novato-intro-banner">
-            <div class="intro-banner-content">
-              <div class="intro-stamp-badge">CÓDICE DE INGRESSO // TERMINAL DA ÉGIDE</div>
-              <h2 class="novato-intro-title">Começar a jogar</h2>
-              <p class="novato-intro-desc">
-                Conheça as seis etapas do guia. Você pode seguir a sequência ou ir direto ao assunto de que precisa.
-              </p>
-              <div class="intro-banner-actions">
-                <button id="guide-scroll-first-btn" class="guide-action-btn primary" aria-label="Ir à primeira etapa do guia">
-                  <span>Ir à primeira etapa</span>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
-                </button>
-                <button id="guide-goto-archive-btn" class="guide-action-btn secondary" aria-label="Consultar regras no arquivo">
-                  <span>Consultar regras</span>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="intro-banner-visual" aria-hidden="true">
-              <div class="microfilm-frame">
-                <div class="microfilm-overlay"></div>
-                <img src="assets/cidadela_avalon_mj.webp" alt="A Cidadela Oculta de Avalon sob o Véu" class="microfilm-img" loading="eager">
-                <div class="microfilm-caption">
-                  <span class="microfilm-label">MICROFILME REF. 84-A</span>
-                  <span class="microfilm-sub">A CIDADELA OCULTA DE AVALON</span>
-                </div>
-                <div class="microfilm-crosshairs"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Estrutura Dossiê: Navegação Lateral Sticky + Capítulos Editoriais -->
-          <div class="guide-dossier-layout">
-            
-            <!-- Índice Lateral Sticky no Desktop / Barra Compacta no Mobile -->
-            <aside class="guide-sticky-sidebar" id="guide-sticky-nav" aria-label="Navegação do Guia do Novato">
-              
-              <!-- Barra Compacta Mobile (< 1120px) -->
-              <div class="guide-mobile-status-bar">
-                <div class="guide-mobile-step-indicator">
-                  <span class="guide-step-tag">GUIA</span>
-                  <span id="guide-mobile-current-label" class="guide-step-current-title">Etapa 1 de 6 · Função na equipe</span>
-                </div>
-                <button id="guide-mobile-toggle-btn" class="guide-mobile-expand-btn" aria-expanded="false" aria-controls="guide-nav-list-wrap">
-                  <span>Todas as etapas</span>
-                  <span class="guide-chevron">▾</span>
-                </button>
-              </div>
-
-              <!-- Lista de Etapas (Sticky no Desktop, Dropdown no Mobile) -->
-              <div class="guide-nav-list-wrap" id="guide-nav-list-wrap">
-                <div class="guide-nav-header">
-                  <span class="guide-nav-title">ETAPAS DO GUIA</span>
-                  <span class="guide-nav-sub">PROGRESSO 01-06</span>
-                </div>
-                <nav class="stations-quick-nav" aria-label="Navegação do Guia do Novato">
-                  <ol class="stations-nav-pills guide-nav-steps-list" role="list">
-                    <li>
-                      <button class="station-nav-btn guide-nav-item active" data-target="1" data-step="1" aria-current="step">
-                        <span class="step-num">01</span>
-                        <span class="step-label">1. Função na equipe</span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="station-nav-btn guide-nav-item" data-target="2" data-step="2">
-                        <span class="step-num">02</span>
-                        <span class="step-label">2. História do personagem</span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="station-nav-btn guide-nav-item" data-target="3" data-step="3">
-                        <span class="step-num">03</span>
-                        <span class="step-label">3. Primeira ficha</span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="station-nav-btn guide-nav-item" data-target="4" data-step="4">
-                        <span class="step-num">04</span>
-                        <span class="step-label">4. Primeiras atividades</span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="station-nav-btn guide-nav-item" data-target="5" data-step="5">
-                        <span class="step-num">05</span>
-                        <span class="step-label">5. Dados e combate</span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="station-nav-btn guide-nav-item" data-target="6" data-step="6">
-                        <span class="step-num">06</span>
-                        <span class="step-label">6. Moedas e recompensas</span>
-                      </button>
-                    </li>
-                  </ol>
-                </nav>
-                <div class="guide-nav-footer">
-                  <button id="guide-back-to-top-btn" class="guide-nav-top-link" aria-label="Voltar ao início do guia">
-                    ↑ Voltar ao topo
-                  </button>
-                </div>
-              </div>
-            </aside>
-
-            <!-- Grade dos 6 Capítulos Editoriais com Apresentações Específicas -->
-            <div id="novato-stations-grid" class="novato-stations-grid guide-chapters-column">
-              <!-- Injetado dinamicamente via sistema.js -->
-            </div>
-
-          </div>
-
-        </section>
-
-        <!-- ── SEÇÃO 2: MODO ARQUIVO GERAL (DIRETÓRIOS & LEITOR DE REGRAS) ── -->
-        <section id="archive-mode-view" class="archive-mode-view" style="display: none;" role="tabpanel" aria-labelledby="tab-arquivo">
-          
-          <div class="terminal-grid">
-
-            <!-- Mobile Toggle Button -->
-            <button id="terminal-sidebar-toggle" class="terminal-sidebar-toggle-btn" aria-expanded="false" aria-controls="terminal-sidebar">
-              <span class="flex items-center gap-2">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>
-                <span>DIRETÓRIOS DE REGRAS</span>
-              </span>
-              <span id="sidebar-toggle-arrow">▾</span>
-            </button>
-
-            <!-- Sidebar de Diretórios -->
-            <aside id="terminal-sidebar" class="terminal-sidebar" aria-label="Categorias de Regras">
-              <div class="sidebar-title">DIRETÓRIOS DE REGRAS</div>
-              <ul id="sidebar-categories-list" class="sidebar-categories-list">
-                <!-- Populado dinamicamente pelo sistema.js com links nativos -->
-              </ul>
-            </aside>
-
-            <!-- Área Principal do Arquivo -->
-            <div id="terminal-main-view" class="terminal-main-view">
-
-              <!-- Visão do Diretório (Lista de Documentos) -->
-              <section id="terminal-category-view" class="terminal-category-view">
-                <header class="category-hero-header archive-masthead">
-                  <div class="archive-masthead-media" aria-hidden="true">
-                    <picture>
-                      <source srcset="assets/neotheon-premium/terminal-egide-1280.webp" media="(min-width: 641px)" type="image/webp">
-                      <source srcset="assets/neotheon-premium/terminal-egide-640.webp" type="image/webp">
-                      <img src="assets/neotheon-premium/terminal-egide-fallback.jpg" alt="" loading="lazy" decoding="async">
-                    </picture>
-                  </div>
-                  <span id="cat-code-tag" class="category-code-tag">SEÇÃO 01</span>
-                  <h2 id="cat-name-title" class="category-name-title">Começar e criar ficha</h2>
-                  <p id="cat-desc-text" class="category-description">Papéis táticos de equipe, primeiras cenas, criação e pedido de ficha de novato.</p>
-                </header>
-
-                <div id="category-doc-cards" class="doc-cards-list">
-                  <!-- Cartões de documentos injetados via JS com links nativos -->
-                </div>
-              </section>
-
-              <!-- Leitor de Documento Completo -->
-              <article id="terminal-doc-reader" class="terminal-document-reader" style="display: none;" tabindex="-1">
-                <header class="reader-masthead archive-masthead">
-                  <div class="archive-masthead-media" aria-hidden="true">
-                    <picture>
-                      <source srcset="assets/neotheon-premium/terminal-egide-1280.webp" media="(min-width: 641px)" type="image/webp">
-                      <source srcset="assets/neotheon-premium/terminal-egide-640.webp" type="image/webp">
-                      <img src="assets/neotheon-premium/terminal-egide-fallback.jpg" alt="" loading="lazy" decoding="async">
-                    </picture>
-                  </div>
-                  <nav class="reader-breadcrumb" aria-label="Breadcrumb">
-                    <a id="reader-breadcrumb-link" href="#">← Voltar ao Diretório</a>
-                    <span id="reader-breadcrumb-current" class="reader-breadcrumb-sep">/ Documento</span>
-                  </nav>
-
-                  <h2 id="reader-doc-title" class="reader-title">Título do Documento</h2>
-                  <div id="reader-doc-subtitle" class="reader-subtitle">Subtítulo explicativo</div>
-                </header>
-
-                <div class="reader-meta-bar">
-                  <span id="reader-doc-source">Fonte: Manual do Novato</span>
-                  <button id="reader-copy-link-btn" class="talamasca-btn-consult text-xs py-1 px-3" title="Copiar link direto para este documento">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <span>Copiar Link</span>
-                  </button>
-                </div>
-
-                <!-- Índice de Subtópicos Local (TOC) -->
-                <nav id="reader-toc" class="reader-subtopics-nav" aria-label="Índice da Regra" style="display: none;">
-                  <span class="reader-toc-title">SUBTÓPICOS NESTA REGRA:</span>
-                  <div id="reader-toc-list" class="reader-toc-links"></div>
-                </nav>
-
-                <div id="reader-doc-content" class="reader-body-content">
-                  <!-- Conteúdo HTML do documento renderizado via JS -->
-                </div>
-              </article>
-
-            </div>
-          </div>
-
-        </section>
-
+        <div id="cx-codex"></div>
+        <p class="cx-end">Fim do Códex · <span data-cx-count>29</span> regras</p>
       </div>
-    </section>
 
+      <aside class="cx-ref" id="cx-ref" aria-label="Ficha rápida">
+        <div class="cx-ref-inner">
+          <p class="cx-ref-title"><span>Ficha rápida</span><button class="cx-ghost cx-ref-close" type="button" data-cx-close>Fechar</button></p>
+
+          <div class="cx-ref-card">
+            <p class="cx-ref-label">Dano composto</p>
+            <p class="cx-formula">(NÍVEL + [STATUS × M]) × (1,CRÍTICO + BÔNUS DE DANO CRÍTICO)</p>
+            <div class="cx-mults"><span>ATK <b>1,0</b></span><span>DEF <b>0,6</b></span><span>HP <b>0,4</b></span></div>
+            <p class="cx-ref-note">Sem poder ativo: <b>ATK − DEF = dano sofrido</b>.</p>
+            <a class="cx-ref-link" href="#calculadora-de-dano" data-jump="calculadora-de-dano">Abrir calculadora →</a>
+          </div>
+
+          <div class="cx-ref-card">
+            <p class="cx-ref-label">Dado crítico</p>
+            <p class="cx-ref-row"><span>Base</span><b>0 dados · dificuldade 10</b></p>
+            <p class="cx-ref-row"><span>+10% TAXA CRIT</span><b>−1 dificuldade</b></p>
+            <p class="cx-ref-row"><span>+10% DANO CRIT</span><b>+1 dado</b></p>
+            <p class="cx-ref-row"><span>Limites</span><b>600% taxa · 1200% dano</b></p>
+            <p class="cx-ref-row"><span>Bônus de dano crítico</span><b>+1 sucesso cada</b></p>
+            <p class="cx-ref-note">Com 100% de taxa crítica não se rola: os sucessos são o dano crítico ÷ 10.</p>
+            <a class="cx-ref-link" href="#simulador-de-critico" data-jump="simulador-de-critico">Simular o dado →</a>
+          </div>
+
+          <div class="cx-ref-card">
+            <p class="cx-ref-label">1 ponto de atributo</p>
+            <div class="cx-mults"><span><b>10</b> ATK</span><span><b>10</b> DEF</span><span><b>30</b> HP</span></div>
+            <p class="cx-ref-row" style="margin-top:8px"><span>Rolagem</span><b class="cx-mono">/roll 10d10 t5</b></p>
+            <a class="cx-ref-link" href="#conversao-de-atributos" data-jump="conversao-de-atributos">Conversão completa →</a>
+          </div>
+
+          <div class="cx-ref-card">
+            <p class="cx-ref-label">Eventos · XP</p>
+            <table class="cx-mini">
+              <tr><th></th><th class="cx-v">verde</th><th class="cx-a">amarela</th><th class="cx-r">vermelha</th></tr>
+              <tr><td>Narração</td><td>400</td><td>500</td><td>600</td></tr>
+              <tr><td>Desafio</td><td>600</td><td>700</td><td>800</td></tr>
+              <tr><td>Mini-missão</td><td>700</td><td>800</td><td>900</td></tr>
+              <tr><td>Missão</td><td>1.000</td><td>1.500</td><td>2.000</td></tr>
+            </table>
+            <a class="cx-ref-link" href="#tabela-de-eventos" data-jump="tabela-de-eventos">Ver eventos →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="cx-scrim" id="cx-scrim" aria-hidden="true"></div>
+    <div class="cx-toast" id="cx-toast" role="status" aria-live="polite"></div>
   </main>
 
-  <!-- ── 4. MODAL DA PRESENÇA APRISIONADA (AJUDA E FAQS • SEM IA) ── -->
-  <div id="presence-modal-backdrop" class="presence-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="presence-modal-title" style="display: none;">
-    <div class="presence-dialog" role="document">
-      
-      <!-- Cabeçalho do Modal -->
-      <div class="presence-header">
-        <div class="presence-title-group">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#f1d27a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/></svg>
-          <h3 id="presence-modal-title" class="presence-title">Ajuda da Presença // Registros da Égide</h3>
-        </div>
-        <button id="close-presence-btn" class="presence-close-btn" aria-label="Fechar consulta">✕</button>
-      </div>
-
-      <!-- Corpo da Presença -->
-      <div class="presence-body">
-
-        <!-- Janela de Introdução -->
-        <div class="presence-signal-window">
-          <div class="presence-svg-frame" aria-hidden="true">
-            <picture>
-              <source srcset="assets/neotheon-premium/presenca-completa-256.webp" type="image/webp">
-              <img src="assets/neotheon-premium/presenca-completa.webp" alt="" width="60" height="60" class="w-14 h-14 object-contain mx-auto" loading="lazy">
-            </picture>
-          </div>
-          <div class="presence-intro-text">
-            <p><strong>Orientação de Consulta às Regras do Midnight City.</strong></p>
-            <p>Posso indicar onde encontrar as regras. Selecione um assunto pré-cadastrado abaixo ou pesquise no arquivo.</p>
-          </div>
-        </div>
-
-        <!-- Caixa de Resposta Expandida -->
-        <div id="presence-response-box" class="presence-response-box" style="display: none;" aria-live="polite">
-          <div id="presence-response-q" class="presence-response-q">Dúvida selecionada</div>
-          <div id="presence-response-a" class="presence-response-a">Resposta documental</div>
-          <a id="presence-doc-shortcut" href="#" class="presence-doc-shortcut-btn">
-            <span>Abrir Regra Completa</span>
-            <span>→</span>
-          </a>
-        </div>
-
-        <!-- Grade de Dúvidas Canônicas (FAQs) -->
-        <div class="presence-faq-section">
-          <h4>DÚVIDAS FREQUENTES PRÉ-CADASTRADAS:</h4>
-          <div id="presence-faq-grid" class="presence-faq-grid">
-            <!-- Injetado dinamicamente via JS a partir de presenceFaqs -->
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </div>
 
   <!-- ── 6. GLOBAL FOOTER ── -->
   <footer class="neotheon-global-footer">
@@ -622,7 +276,6 @@
   <!-- Scripts -->
   <script src="content/sistema/sistema_data.js"></script>
   <script src="sistema.js"></script>
-  <script src="sys-hero.js" defer></script>
   <script src="app.js"></script>
   <script src="mobile.js" defer></script>
   <script src="legal.js" defer></script>
